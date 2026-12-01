@@ -2,10 +2,10 @@
 // Values marked PLACEHOLDER are guesses to replace with your real details.
 
 export const content = {
-  couple: { bride: 'Denisa', groom: 'Mirele', /* PLACEHOLDER: groom's name */ },
-  // PLACEHOLDER: wedding date and time (local time, ISO format)
-  weddingDate: '2027-06-19T16:00:00',
-  dateLabel: '19 iunie 2027', // PLACEHOLDER
+  couple: { bride: 'Denisa', groom: 'Radu' },
+  // Wedding date. PLACEHOLDER: the start time (16:00) is a guess.
+  weddingDate: '2027-09-18T16:00:00',
+  dateLabel: '18 septembrie 2027',
   city: 'Cluj-Napoca, România', // PLACEHOLDER
   rsvpDeadline: '1 mai 2027', // PLACEHOLDER
 
@@ -14,10 +14,10 @@ export const content = {
     text: 'Cu inimile pline de bucurie, vă invităm să fiți alături de noi în ziua în care începem cea mai frumoasă poveste a vieții noastre.',
   },
 
-  // PLACEHOLDER: godparents and parents. Leave a list empty to hide it.
+  // PLACEHOLDER: parents. Leave a list empty to hide it.
   people: {
     caption: 'Alături de oamenii dragi sufletului nostru',
-    godparents: ['Nume Naș & Nume Nașă'],
+    godparents: ['Maria & Paul Rus'],
     parents: ['Părinții miresei', 'Părinții mirelui'],
   },
 
@@ -26,7 +26,7 @@ export const content = {
     {
       title: 'Cununia religioasă',
       icon: 'ring',
-      time: 'Sâmbătă, 19 iunie 2027, ora 16:00',
+      time: 'Sâmbătă, 18 septembrie 2027, ora 16:00', // PLACEHOLDER: time
       venue: 'Numele bisericii',
       address: 'Strada Exemplu nr. 1, Cluj-Napoca',
       mapUrl: 'https://maps.google.com/?q=Cluj-Napoca',
@@ -34,10 +34,10 @@ export const content = {
     {
       title: 'Petrecerea',
       icon: 'glass',
-      time: 'Sâmbătă, 19 iunie 2027, ora 19:00',
-      venue: 'Numele restaurantului',
-      address: 'Strada Exemplu nr. 2, Cluj-Napoca',
-      mapUrl: 'https://maps.google.com/?q=Cluj-Napoca',
+      time: 'Sâmbătă, 18 septembrie 2027, ora 19:00', // PLACEHOLDER: time
+      venue: 'Cireșul Sălbatic',
+      address: '', // PLACEHOLDER: address
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic',
     },
   ],
 

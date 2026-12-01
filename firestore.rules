@@ -2,12 +2,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Replace with the email(s) you sign in with on /admin.
-    // Keep this list the same as ADMIN_EMAILS in src/admin/config.js.
+    // Admins are listed in Firestore, not in this file, so no email is in the repo.
+    // To make someone an admin, create a document in the "admins" collection
+    // whose document ID is their Google email in lowercase (no fields needed).
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['your_email@gmail.com'];
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
     }
 
     function optString(d, k, max) {

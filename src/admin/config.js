@@ -4,8 +4,8 @@
 // Firestore collection the guest form writes to.
 export const RSVP_COLLECTION = 'rsvps';
 
-// Emails allowed to open the admin page. Must match firestore.rules.
-export const ADMIN_EMAILS = ['YOUR_EMAIL@gmail.com'];
+// Who counts as an admin is decided by Firestore (the "admins" collection, see
+// firestore.rules), so no email address lives in this code or the built site.
 
 // Columns shown in the table, in order. `key` is the Firestore field name.
 // Any extra field found in the data is still included in the CSV export.

@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, getAuth } from 'firebase/auth';
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { app, db } from '../firebase';
-import { ADMIN_EMAILS, COLUMNS, RSVP_COLLECTION } from './config';
+import { COLUMNS, RSVP_COLLECTION } from './config';
 import { formatValue, headcount } from './format';
 import { downloadCsv } from './csv';
 import './admin.css';
 
 const auth = getAuth(app);
-const isAdmin = (user) =>
-  !!user && user.emailVerified && ADMIN_EMAILS.map((e) => e.toLowerCase()).includes((user.email || '').toLowerCase());
+// Real access control is in firestore.rules; anyone else just gets "no access" from Firestore.
+const isAdmin = (user) => !!user && user.emailVerified;
 
 export default function AdminPage() {
   const [user, setUser] = useState(undefined); // undefined = still loading
@@ -73,7 +73,7 @@ function Dashboard({ user }) {
       },
       (e) => {
         setError(e.code === 'permission-denied'
-          ? 'Firestore refused access. Check that your email is in firestore.rules and the rules are deployed.'
+          ? 'No access. This Google account is not in the admins list in Firestore (or the rules are not deployed yet).'
           : e.message);
         setLoading(false);
       }
