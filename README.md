@@ -48,3 +48,25 @@ To use a photo in the hero, put it in `public/hero.jpg` and add
 | transport | boolean | attending only |
 | allergies, message | string | optional |
 | createdAt | timestamp | server time |
+
+## Security checklist
+
+The Firebase web config (apiKey, appId, …) is meant to be public: it ends up in
+the built site anyway. What protects the data is `firestore.rules`, plus the
+steps below.
+
+1. **Deploy the rules** (`firebase deploy --only firestore:rules`) and check in
+   Firestore > Rules that they are live. Guests can only create a valid RSVP;
+   only accounts listed in the `admins` collection can read or delete.
+2. **Restrict the API key.** Google Cloud console > APIs & Services >
+   Credentials > the "Browser key" of project `rsvp-180927` > Application
+   restrictions: *Websites*, and add `https://<your-github-username>.github.io/*`
+   (plus `http://localhost:5173/*` for local testing).
+3. **Authorized domains.** Firebase console > Authentication > Settings >
+   Authorized domains: add `<your-github-username>.github.io`. Remove any you
+   don't use.
+4. **Never commit** admin/service-account key files, `.env.local`, or CSV
+   exports from `/admin` (they contain guests' personal data). `.gitignore`
+   already blocks the usual file names.
+5. **Keep admin emails out of the repo.** Admins live only in the Firestore
+   `admins` collection (document ID = lowercase Google email).

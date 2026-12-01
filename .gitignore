@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and private data: never commit these
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+# Guest exports from /admin (personal data)
+*.csv
+*.xlsx
+# Firebase CLI
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
