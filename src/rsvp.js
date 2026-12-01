@@ -42,6 +42,11 @@ export async function submitRsvp(form) {
     }
     throw new Error('Firebase is not configured');
   }
-  const ref = await addDoc(collection(db, RSVP_COLLECTION), { ...doc, createdAt: serverTimestamp() });
+  // addDoc waits for the server; without a limit a bad connection leaves the form on "sending" forever.
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('RSVP save timed out')), 15000));
+  const ref = await Promise.race([
+    addDoc(collection(db, RSVP_COLLECTION), { ...doc, createdAt: serverTimestamp() }),
+    timeout,
+  ]);
   return ref.id;
 }
