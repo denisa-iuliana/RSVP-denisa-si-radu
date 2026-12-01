@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Replace with the email(s) you sign in with on /admin.
+    // Keep this list the same as ADMIN_EMAILS in src/admin/config.js.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['your_email@gmail.com'];
+    }
+
+    function optString(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+    function optBool(d, k) {
+      return !(k in d) || d[k] is bool;
+    }
+
+    function validRsvp(d) {
+      return d.keys().hasOnly(['name', 'email', 'phone', 'attending', 'guests', 'children',
+                               'plusOneName', 'menu', 'allergies', 'transport', 'message', 'createdAt'])
+        && d.keys().hasAll(['name', 'attending', 'guests', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.attending is bool
+        && d.guests is int && d.guests >= 0 && d.guests <= 10
+        && (d.attending ? d.guests >= 1 : d.guests == 0)
+        && (!('children' in d) || (d.children is int && d.children >= 0 && d.children <= 5 && d.children <= d.guests))
+        && (!('menu' in d) || d.menu in ['standard', 'vegetarian', 'vegan', 'kids'])
+        && optString(d, 'email', 200)
+        && optString(d, 'phone', 40)
+        && optString(d, 'plusOneName', 120)
+        && optString(d, 'allergies', 500)
+        && optString(d, 'message', 2000)
+        && optBool(d, 'transport')
+        && d.createdAt == request.time;
+    }
+
+    match /rsvps/{rsvpId} {
+      // Guests: submit only. They can't read, edit or delete anyone's answer.
+      allow create: if validRsvp(request.resource.data);
+      // Admin: see everything, delete test or duplicate entries.
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
