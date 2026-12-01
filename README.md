@@ -36,18 +36,18 @@ To use a photo in the hero, put it in `public/hero.jpg` and add
 
 ## Saved document shape (`rsvps` collection)
 
-| field | type | notes |
-|---|---|---|
-| name | string | |
-| email, phone | string | optional |
-| attending | boolean | |
-| guests | number | everyone coming (adults + children), 0 if declining |
-| children | number | 0 to 5, included in guests, 0 if declining |
-| plusOneName | string | only when guests = 2 |
-| menu | string | `standard`, `vegetarian`, `vegan` (attending only) |
-| transport | boolean | attending only |
-| allergies, message | string | optional |
-| createdAt | timestamp | server time |
+| field              | type      | notes                                               |
+| ------------------ | --------- | --------------------------------------------------- |
+| name               | string    |                                                     |
+| email, phone       | string    | optional                                            |
+| attending          | boolean   |                                                     |
+| guests             | number    | everyone coming (adults + children), 0 if declining |
+| children           | number    | 0 to 5, included in guests, 0 if declining          |
+| plusOneName        | string    | only when guests = 2                                |
+| menu               | string    | `standard`, `vegetarian`, `vegan` (attending only)  |
+| transport          | boolean   | attending only                                      |
+| allergies, message | string    | optional                                            |
+| createdAt          | timestamp | server time                                         |
 
 ## Security checklist
 
@@ -60,7 +60,7 @@ steps below.
    only accounts listed in the `admins` collection can read or delete.
 2. **Restrict the API key.** Google Cloud console > APIs & Services >
    Credentials > the "Browser key" of project `rsvp-180927` > Application
-   restrictions: *Websites*, and add `https://<your-github-username>.github.io/*`
+   restrictions: _Websites_, and add `https://<your-github-username>.github.io/*`
    (plus `http://localhost:5173/*` for local testing).
 3. **Authorized domains.** Firebase console > Authentication > Settings >
    Authorized domains: add `<your-github-username>.github.io`. Remove any you
