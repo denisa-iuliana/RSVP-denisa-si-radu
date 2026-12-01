@@ -19,7 +19,7 @@ function Admin() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<Invitation />} />
         <Route path="/admin" element={<Admin />} />
