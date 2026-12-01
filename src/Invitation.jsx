@@ -92,7 +92,7 @@ export default function Invitation() {
                 <h3>{e.title}</h3>
                 <p className="event-time">{e.time}</p>
                 <p className="event-venue">{e.venue}</p>
-                <p className="muted">{e.address}</p>
+                {e.address && <p className="muted">{e.address}</p>}
                 <a className="btn btn-outline" href={e.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
               </Reveal>
             ))}

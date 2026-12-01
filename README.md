@@ -22,7 +22,9 @@ logged to the browser console, not saved.
 3. Create a **Firestore database** (production mode).
 4. Paste `firestore.rules` into Firestore > Rules (or `firebase deploy --only firestore:rules`).
    Guests can only create RSVPs; only the admin emails can read them.
-   Put your email in `firestore.rules` and in `src/admin/config.js`.
+   To make yourself an admin, open Firestore > Data, create a collection called
+   `admins`, and add a document whose **Document ID is your Google email in
+   lowercase** (it needs no fields). No email address is stored in this repo.
 5. Turn on Authentication > Sign-in method > Google, then open `/admin` to see all answers.
 
 ## Editing the invitation
