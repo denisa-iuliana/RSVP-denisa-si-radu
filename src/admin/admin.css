@@ -1,4 +1,4 @@
-.adm, .adm-center { --adm-bg:#faf7f2; --adm-fg:#2f2a25; --adm-muted:#7a7068; --adm-line:#e6ded3; --adm-accent:#a7845b; --adm-card:#fff; --adm-yes:#eef6ee; --adm-no:#f8eeee;
+.adm, .adm-center { --adm-bg:#f5ede0; --adm-fg:#4a2a2a; --adm-muted:#7a7068; --adm-line:#e6ded3; --adm-accent:#b85c3e; --adm-card:#fff; --adm-yes:#eef6ee; --adm-no:#f8eeee;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--adm-fg); background: var(--adm-bg); min-height: 100vh; box-sizing: border-box; }
 .adm { padding: 24px 16px; max-width: 1400px; margin: 0 auto; }
 .adm *, .adm-center * { box-sizing: border-box; }
