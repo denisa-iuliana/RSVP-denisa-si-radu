@@ -44,17 +44,17 @@ export const content = {
       title: 'Cununia religioasă',
       icon: 'ring',
       time: 'Sâmbătă, 18 septembrie 2027, ora 16:00', // PLACEHOLDER: time
-      venue: 'Numele bisericii',
-      address: 'Strada Exemplu nr. 1, Cluj-Napoca',
-      mapUrl: 'https://maps.google.com/?q=Cluj-Napoca',
+      venue: 'Cireșul Sălbatic',
+      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
     },
     {
       title: 'Petrecerea',
       icon: 'glass',
-      time: 'Sâmbătă, 18 septembrie 2027, ora 19:00', // PLACEHOLDER: time
+      time: 'Sâmbătă, 18 septembrie 2027, ora 18:00',
       venue: 'Cireșul Sălbatic',
-      address: '', // PLACEHOLDER: address
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic',
+      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
     },
   ],
 

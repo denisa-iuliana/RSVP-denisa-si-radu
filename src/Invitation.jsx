@@ -134,7 +134,7 @@ export default function Invitation() {
 
         <section id="evenimente" className="section">
           <div className="narrow center">
-            <h2>Evenimentele</h2>
+            <h2>Evenimente</h2>
             <Sprig />
           </div>
           <div className="events">
