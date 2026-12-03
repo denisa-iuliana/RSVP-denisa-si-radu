@@ -184,40 +184,114 @@ export function LongTable({ className = '', places = 9 }) {
   );
 }
 
-// A leafy sprig with a couple of small blooms; used as a section divider.
-export function Sprig({ className = '' }) {
+// ---------- Floral garlands ----------
+// Small hand-drawn pieces placed along a curved vine: five-petal blossoms,
+// round buds, leaves and lily-of-the-valley bells.
+
+function Blossom({ x, y, r = 4, rot = 0, tint = 0 }) {
+  const petals = [];
+  for (let k = 0; k < 5; k++) {
+    const a = (k * 72 + rot) * (Math.PI / 180);
+    petals.push(
+      <circle key={k} pathLength="1000" className={`ln bloom ${tint ? 'bloom-tint' : ''}`}
+        cx={(x + Math.cos(a) * r).toFixed(2)} cy={(y + Math.sin(a) * r).toFixed(2)} r={(r * 0.52).toFixed(2)} />,
+    );
+  }
   return (
-    <svg className={`drawing sprig ${className}`} viewBox="0 0 240 40" aria-hidden="true">
-      <P className="leaf-line" d="M8 22 C50 18 80 24 104 20 M136 20 C160 24 190 18 232 22" />
-      <P className="leaf-line" d="M30 20 C26 12 34 8 38 12 C38 17 34 20 30 20 M52 21 C52 29 60 31 62 26 C60 22 56 21 52 21 M76 22 C72 14 80 10 84 14 C84 19 80 22 76 22 M164 22 C168 14 160 10 156 14 C156 19 160 22 164 22 M188 21 C188 29 180 31 178 26 C180 22 184 21 188 21 M210 20 C214 12 206 8 202 12 C202 17 206 20 210 20" />
-      <circle className="petal" cx="120" cy="20" r="7" />
-      <circle className="petal alt" cx="108" cy="26" r="4" />
-      <circle className="petal alt" cx="132" cy="14" r="4" />
-      <P d="M116 18 c2 -3 7 -2 7 2 c-1 4 -6 4 -7 0" />
-    </svg>
+    <g>
+      {petals}
+      <circle className={tint === 2 ? 'petal alt' : 'petal'} cx={x} cy={y} r={r * 0.36} />
+    </g>
   );
 }
 
-// An olive-like branch that grows from a corner of a section.
-export function Branch({ className = '', flip = false }) {
-  const leaves = [
-    [40, 180, -30], [62, 150, 20], [74, 120, -40], [96, 96, 15], [104, 66, -35],
-    [128, 50, 30], [140, 26, -20], [30, 140, -60], [58, 104, -70],
+function Leaf({ x, y, a, len = 12 }) {
+  return (
+    <path pathLength="1000" className="ln leaf-line leaf-soft" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})`}
+      d={`M0 0 C${len * 0.3} ${-len * 0.32} ${len * 0.75} ${-len * 0.3} ${len} 0 C${len * 0.75} ${len * 0.3} ${len * 0.3} ${len * 0.32} 0 0 Z M0 0 L${len * 0.8} 0`} />
+  );
+}
+
+function Bells({ x, y, a, flip = 1, size = 1 }) {
+  // an arching stem with three little bells hanging from it
+  const f = flip;
+  return (
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(${f * size} ${size})`}>
+      <P className="leaf-line" d="M0 0 C6 -10 18 -12 26 -6" />
+      <P className="leaf-line" d="M9 -7 L9 -3 M16 -9 L17 -5 M23 -8 L24 -3" />
+      {[[9, -3], [17, -5], [24, -3]].map(([bx, by], i) => (
+        <P key={i} className="bell" d={`M${bx - 2.6} ${by + 4.2} C${bx - 3} ${by} ${bx - 1.5} ${by - 0.4} ${bx} ${by - 0.4} C${bx + 1.5} ${by - 0.4} ${bx + 3} ${by} ${bx + 2.6} ${by + 4.2} L${bx + 1.3} ${by + 3.2} L${bx} ${by + 4.4} L${bx - 1.3} ${by + 3.2} Z`} />
+      ))}
+      <path pathLength="1000" className="ln leaf-line leaf-soft" d="M2 -1 C4 -12 12 -20 22 -22 C18 -14 10 -6 2 -1 Z" />
+    </g>
+  );
+}
+
+// Lays the pieces out along a quadratic curve p0 -> c -> p1.
+function Vine({ p0, c, p1, pattern, scale = 1 }) {
+  const pt = (t) => [
+    (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
+    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1],
+  ];
+  const tan = (t) => {
+    const dx = 2 * (1 - t) * (c[0] - p0[0]) + 2 * t * (p1[0] - c[0]);
+    const dy = 2 * (1 - t) * (c[1] - p0[1]) + 2 * t * (p1[1] - c[1]);
+    return (Math.atan2(dy, dx) * 180) / Math.PI;
+  };
+  const out = [];
+  pattern.forEach(([t, kind, side = 1, size = 1], i) => {
+    const [x, y] = pt(t);
+    const a = tan(t);
+    const n = ((a - 90 * side) * Math.PI) / 180; // normal, pointing to one side
+    const ox = x + Math.cos(n) * 4 * scale;
+    const oy = y + Math.sin(n) * 4 * scale;
+    const s = size * scale;
+    if (kind === 'flower') out.push(<Blossom key={i} x={ox} y={oy} r={4.6 * s} rot={i * 23} tint={i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0} />);
+    else if (kind === 'bud') out.push(<circle key={i} pathLength="1000" className="ln bloom" cx={ox} cy={oy} r={1.7 * s} />);
+    else if (kind === 'leaf') out.push(<Leaf key={i} x={x} y={y} a={a - 55 * side} len={12 * s} />);
+    else if (kind === 'bells') out.push(<Bells key={i} x={x} y={y} a={a - 10 * side} flip={side} size={s} />);
+  });
+  return (
+    <>
+      <P className="leaf-line" d={`M${p0[0]} ${p0[1]} Q${c[0]} ${c[1]} ${p1[0]} ${p1[1]}`} />
+      {out}
+    </>
+  );
+}
+
+// Small floral garland used as a divider under headings.
+export function Sprig({ className = '' }) {
+  const half = [
+    [0.08, 'bud', 1], [0.16, 'leaf', 1], [0.24, 'flower', -1, 0.8], [0.34, 'bud', 1],
+    [0.42, 'leaf', -1], [0.52, 'flower', 1, 0.9], [0.62, 'leaf', 1], [0.7, 'bud', -1],
+    [0.8, 'flower', -1, 1.05],
   ];
   return (
-    <svg className={`drawing branch ${className}`} viewBox="0 0 180 220" style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
-      <P className="leaf-line" d="M0 220 C30 180 60 140 100 80 C120 52 140 30 160 10 M42 168 C34 150 30 140 28 128 M70 126 C62 112 58 100 56 90" />
-      {leaves.map(([x, y, a], i) => (
-        <path key={i} pathLength="1000" className={`ln leaf ${i % 3 === 0 ? 'leaf-fill' : ''} leaf-line`} transform={`translate(${x} ${y}) rotate(${a})`} d="M0 0 C6 -8 18 -8 22 0 C18 8 6 8 0 0 Z" />
-      ))}
-      <circle className="petal" cx="150" cy="40" r="6" />
-      <circle className="petal alt" cx="86" cy="76" r="5" />
-      <circle className="petal" cx="24" cy="112" r="4.5" />
+    <svg className={`drawing sprig ${className}`} viewBox="0 0 260 44" aria-hidden="true">
+      <Vine p0={[14, 16]} c={[60, 36]} p1={[122, 26]} pattern={half} />
+      <g transform="translate(260 0) scale(-1 1)">
+        <Vine p0={[14, 16]} c={[60, 36]} p1={[122, 26]} pattern={half} />
+      </g>
+      <Blossom x={130} y={25} r={6.2} rot={18} tint={2} />
     </svg>
   );
 }
 
-// Hand-drawn icons for the event cards.
+// A curved garland with blossoms and lily-of-the-valley that hugs a corner.
+export function Branch({ className = '', flip = false }) {
+  const pattern = [
+    [0.04, 'bud', 1], [0.08, 'leaf', -1], [0.12, 'flower', -1, 1], [0.18, 'leaf', 1], [0.24, 'flower', 1, 0.8],
+    [0.29, 'bud', -1], [0.35, 'flower', -1, 1.1], [0.4, 'leaf', 1], [0.44, 'leaf', -1], [0.5, 'bells', 1],
+    [0.58, 'flower', -1, 0.95], [0.63, 'bud', 1], [0.68, 'leaf', 1], [0.74, 'flower', 1, 1.1],
+    [0.8, 'leaf', -1], [0.85, 'bud', -1], [0.9, 'flower', -1, 0.8], [0.95, 'bud', 1], [0.98, 'leaf', 1],
+  ];
+  return (
+    <svg className={`drawing branch ${className}`} viewBox="0 0 200 200" style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
+      <Vine p0={[8, 192]} c={[20, 30]} p1={[192, 12]} pattern={pattern} scale={1.4} />
+    </svg>
+  );
+}
+
 // Two interlocking wedding bands with width, one with a diamond.
 function Band({ id }) {
   return (

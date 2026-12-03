@@ -68,6 +68,10 @@ strong { font-weight: 500; color: var(--terracotta); }
 .drawing .bouquet circle:nth-child(3) { fill: var(--vine); opacity: .55; }
 .drawing .flame { fill: var(--amber); }
 .drawing .cloth-fill, .drawing .ring-fill { fill: var(--paper); }
+.drawing .ln.bloom { fill: var(--paper); stroke-width: 1; }
+.drawing .ln.bloom-tint { fill: var(--apricot-soft); }
+.drawing .ln.leaf-soft { fill: rgba(139, 154, 124, .18); }
+.drawing .bell { fill: var(--paper); stroke-width: .9; }
 .drawing .ring-shine { stroke: var(--amber); stroke-width: 1.2; }
 .drawing .chair-fill { fill: var(--cream); }
 .drawing .bulb { fill: #f6d48f; }
@@ -83,7 +87,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .reveal.is-shown .drawing .bouquet { opacity: 1; }
 .reveal.is-shown .drawing .leaf-fill { opacity: 1; }
 
-.sprig { width: 220px; height: 36px; margin: .5rem auto 1.4rem; }
+.sprig { width: 280px; height: 47px; margin: .4rem auto 1.3rem; }
 
 /* ---------- Navigation ---------- */
 .topnav {
@@ -161,7 +165,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 
 /* Corner branches */
 .with-branches { overflow: hidden; }
-.corner { position: absolute; width: clamp(110px, 16vw, 180px); height: auto; opacity: .9; pointer-events: none; }
+.corner { position: absolute; width: clamp(150px, 20vw, 250px); height: auto; opacity: .9; pointer-events: none; }
 .corner-left { left: -10px; bottom: 0; }
 .corner-right { right: -10px; top: 20px; }
 
