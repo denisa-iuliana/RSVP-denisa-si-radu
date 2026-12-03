@@ -17,14 +17,24 @@ export function InkFilter() {
 }
 
 // A garland of bulbs hanging between two points, generated along a curve.
+// Two versions: a wide one for desktop (so bulbs keep their size on big
+// screens) and a narrower one for phones; CSS shows the right one.
 export function StringLights({ className = '', count = 13, sag = 70, rows = 2 }) {
-  const W = 1000;
+  return (
+    <>
+      <Garlands className={`${className} lights-lg`} W={2000} count={Math.round(count * 1.5)} sag={sag} rows={rows} bulb={0.9} />
+      <Garlands className={`${className} lights-sm`} W={1000} count={count} sag={sag} rows={rows} bulb={1} />
+    </>
+  );
+}
+
+function Garlands({ className, W, count, sag, rows, bulb }) {
   const garlands = [];
   for (let r = 0; r < rows; r++) {
     const y0 = 14 + r * 26;
     const y1 = 30 + r * 10;
     const cy = y0 + sag + r * 30;
-    const n = count - r * 2;
+    const n = count - r * (W > 1000 ? 4 : 2);
     const pt = (t) => {
       const x = (1 - t) ** 2 * 0 + 2 * (1 - t) * t * (W / 2) + t * t * W;
       const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
@@ -37,7 +47,7 @@ export function StringLights({ className = '', count = 13, sag = 70, rows = 2 })
       const [x, y] = pt(t);
       const tilt = ((i * 37) % 11) - 5;
       bulbs.push(
-        <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})`}>
+        <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt}) scale(${bulb})`}>
           <circle className="bulb-glow" cx="0" cy="17" r="13" style={{ animationDelay: `${(i * 0.37) % 3}s` }} />
           <P d="M0 0 L0 6 M-2.6 6 h5.2 v3.4 h-5.2 z" />
           <P className="bulb" d="M-2.6 9.4 C-7 13 -6.6 22 0 24.6 C6.6 22 7 13 2.6 9.4 Z" />
@@ -52,7 +62,7 @@ export function StringLights({ className = '', count = 13, sag = 70, rows = 2 })
     );
   }
   return (
-    <svg className={`drawing lights ${className}`} viewBox="0 0 1000 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <svg className={`drawing lights ${className}`} viewBox={`0 0 ${W} 150`} preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       {garlands}
     </svg>
   );

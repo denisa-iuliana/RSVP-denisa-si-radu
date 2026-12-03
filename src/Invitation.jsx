@@ -91,7 +91,7 @@ export default function Invitation() {
           </div>
           <div className="table-wrap">
             <LongTable className="table-lg" />
-            <LongTable className="table-sm" places={4} />
+            <LongTable className="table-sm" places={7} />
             <p className="hand table-caption">{content.tableCaption}</p>
           </div>
         </Reveal>
