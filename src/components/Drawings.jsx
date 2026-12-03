@@ -218,13 +218,18 @@ export function Branch({ className = '', flip = false }) {
 }
 
 // Hand-drawn icons for the event cards.
-export function RingsIcon() {
+export function ChurchIcon() {
   return (
     <svg viewBox="0 0 64 64" className="drawing event-icon" aria-hidden="true">
-      <P d="M24 26 C14 26 8 33 9 41 C10 50 18 55 26 54 C35 53 40 46 39 38 C38 31 32 26 24 26 Z" />
-      <P d="M40 26 C31 26 25 32 25 40 C26 49 33 54 41 53 C50 52 56 46 55 38 C54 30 48 26 40 26 Z" />
-      <P d="M20 26 L24 18 L29 26 M21 18 h7 M24 18 L26 12" />
-      <path className="petal" d="M48 14 l2 -4 l2 4 l-2 4 z" />
+      <P d="M32 3 L32 13 M28 7 L36 7" />
+      <P d="M32 13 L19 27 L19 56 L45 56 L45 27 Z" />
+      <P d="M16 30 L32 13 L48 30" />
+      <P d="M27 56 L27 46 C27 40 37 40 37 46 L37 56" />
+      <P d="M32 23 C29 23 28 25 28 27 C28 30 30 31 32 31 C34 31 36 30 36 27 C36 25 35 23 32 23 Z" />
+      <P d="M6 56 L58 56" />
+      <P className="leaf-line" d="M12 56 C11 50 12 46 14 43 M14 50 C10 49 9 46 10 44 C13 45 14 47 14 50 M52 56 C53 50 52 46 50 43 M50 50 C54 49 55 46 54 44 C51 45 50 47 50 50" />
+      <circle className="petal" cx="14" cy="42" r="2.4" />
+      <circle className="petal alt" cx="50" cy="42" r="2.4" />
     </svg>
   );
 }
