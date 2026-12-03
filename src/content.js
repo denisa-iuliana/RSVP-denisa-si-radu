@@ -14,6 +14,21 @@ export const content = {
     text: 'Cu inimile pline de bucurie, vă invităm să fiți alături de noi în ziua în care începem cea mai frumoasă poveste a vieții noastre.',
   },
 
+  // Handwritten line under the long-table drawing.
+  tableCaption: 'o masă lungă, oameni dragi și multă bucurie',
+
+  // Our photos. Put image files in public/photos/ and list them here, e.g.
+  // { src: 'photos/noi-1.jpg', caption: 'Prima vacanță' }. Empty src shows a placeholder frame.
+  story: {
+    title: 'Povestea noastră',
+    text: 'Câteva momente de-ale noastre, până ne vedem la masă.',
+    photos: [
+      { src: '', caption: 'cum ne-am cunoscut' },
+      { src: '', caption: 'cererea' },
+      { src: '', caption: 'noi doi' },
+    ],
+  },
+
   // PLACEHOLDER: parents. Leave a list empty to hide it.
   people: {
     caption: 'Alături de oamenii dragi sufletului nostru',

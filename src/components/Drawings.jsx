@@ -1,0 +1,239 @@
+// Original hand-drawn style line illustrations (single-weight ink lines).
+// Every path uses pathLength="1000" so CSS can "draw" it in when it scrolls into view.
+
+const P = ({ className = '', ...props }) => <path pathLength="1000" className={`ln ${className}`} {...props} />;
+
+// One shared SVG filter that makes perfectly straight vector lines wobble a
+// little, like ink on textured paper. Render once per page.
+export function InkFilter() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" />
+      </filter>
+    </svg>
+  );
+}
+
+// A garland of bulbs hanging between two points, generated along a curve.
+export function StringLights({ className = '', count = 13, sag = 70, rows = 2 }) {
+  const W = 1000;
+  const garlands = [];
+  for (let r = 0; r < rows; r++) {
+    const y0 = 14 + r * 26;
+    const y1 = 30 + r * 10;
+    const cy = y0 + sag + r * 30;
+    const n = count - r * 2;
+    const pt = (t) => {
+      const x = (1 - t) ** 2 * 0 + 2 * (1 - t) * t * (W / 2) + t * t * W;
+      const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+      return [x, y];
+    };
+    const bulbs = [];
+    for (let i = 1; i < n; i++) {
+      const t = i / n + (r ? 0.5 / n : 0);
+      if (t >= 0.99) continue;
+      const [x, y] = pt(t);
+      const tilt = ((i * 37) % 11) - 5;
+      bulbs.push(
+        <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})`}>
+          <circle className="bulb-glow" cx="0" cy="17" r="13" style={{ animationDelay: `${(i * 0.37) % 3}s` }} />
+          <P d="M0 0 L0 6 M-2.6 6 h5.2 v3.4 h-5.2 z" />
+          <P className="bulb" d="M-2.6 9.4 C-7 13 -6.6 22 0 24.6 C6.6 22 7 13 2.6 9.4 Z" />
+        </g>,
+      );
+    }
+    garlands.push(
+      <g key={r}>
+        <P d={`M0 ${y0} Q${W / 2} ${cy} ${W} ${y1}`} />
+        {bulbs}
+      </g>,
+    );
+  }
+  return (
+    <svg className={`drawing lights ${className}`} viewBox="0 0 1000 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      {garlands}
+    </svg>
+  );
+}
+
+// The two of us: groom in a suit, bride in a long gown with a veil and bouquet.
+export function Couple({ className = '' }) {
+  return (
+    <svg className={`drawing couple ${className}`} viewBox="40 20 270 360" aria-hidden="true">
+      {/* groom */}
+      <g>
+        <P d="M101 60 C100 44 110 37 120 39 C130 41 134 52 132 64 C130 78 123 85 115 85 C106 84 101 75 101 60" />
+        <P d="M100 57 C99 41 114 31 127 37 C134 41 136 49 133 57 C127 49 117 47 106 52" />
+        <P d="M131 63 C135 62 136 68 131 70" />
+        <P d="M109 84 L108 95 M122 83 L123 95" />
+        <P d="M108 95 C95 97 85 101 81 113 C77 136 77 172 79 206 C96 213 122 213 142 206 C143 180 142 150 140 128" />
+        <P d="M106 97 L101 120 L115 142 L129 120 L125 96" />
+        <P d="M109 97 L115 101 L121 97 L121 103 L115 101 L109 103 Z" />
+        <circle className="dot" cx="115" cy="163" r="1.6" />
+        <circle className="dot" cx="115" cy="183" r="1.6" />
+        <P d="M90 132 C87 160 87 186 90 204" />
+        <P d="M125 95 C138 97 147 103 151 114 C157 132 162 148 172 160" />
+        <P d="M141 128 C146 142 152 156 160 166 C164 170 170 170 174 166" />
+        <P d="M96 150 L104 150" />
+        {/* legs */}
+        <P d="M89 210 C88 260 87 310 85 352 M111 212 C112 262 112 310 112 352" />
+        <P d="M119 212 C120 262 121 310 124 352 M141 207 C142 258 144 310 146 352" />
+        <P d="M85 352 C80 360 98 362 113 357 M124 352 C122 360 140 362 156 357" />
+      </g>
+      {/* bride */}
+      <g>
+        <P d="M180 73 C178 58 187 50 196 52 C205 54 209 64 207 75 C205 87 198 93 190 92 C183 91 180 84 180 73" />
+        <P d="M179 70 C176 55 186 46 197 48 C206 50 211 58 210 68 C204 62 194 58 186 62" />
+        <P d="M203 50 C208 43 217 45 217 52 C217 59 209 60 205 57" />
+        <P d="M184 91 L182 103 M197 91 L199 102" />
+        <P d="M182 103 C171 105 166 112 164 123 M199 102 C211 104 218 112 220 125" />
+        <P d="M168 125 C174 132 186 131 193 124 C200 131 211 131 217 125" />
+        <P d="M169 126 C172 140 176 154 178 168 M216 126 C213 140 209 154 206 168" />
+        <P d="M178 168 C188 172 198 172 206 168" />
+        {/* skirt and train */}
+        <P d="M178 168 C171 222 160 282 141 350 C155 361 201 362 231 359 C252 357 278 363 298 352 C284 336 254 300 234 262 C220 232 211 200 206 168" />
+        <P d="M191 182 C187 240 181 300 176 356" />
+        <P d="M200 183 C206 240 220 300 246 357" />
+        <P d="M211 205 C230 262 252 312 279 352" />
+        {/* veil */}
+        <P d="M212 58 C236 88 248 150 253 214 C257 260 266 296 283 322" />
+        <P d="M212 64 C228 104 232 160 234 214" />
+        {/* arm and bouquet */}
+        <P d="M164 123 C158 141 159 160 166 171 C170 175 176 174 179 170" />
+        <g className="bouquet" transform="translate(167 180) scale(1.3) translate(-167 -180)">
+          <circle cx="160" cy="176" r="7" />
+          <circle cx="172" cy="172" r="6" />
+          <circle cx="168" cy="185" r="6.5" />
+          <circle cx="155" cy="188" r="5.5" />
+          <circle cx="180" cy="182" r="5" />
+        </g>
+        <P className="flower-line" transform="translate(167 180) scale(1.3) translate(-167 -180)" d="M157 173 c3 -2 6 0 5 3 M169 170 c2 -2 5 0 4 3 M165 183 c3 -2 6 0 5 3" />
+        <P className="leaf-line" transform="translate(167 180) scale(1.3) translate(-167 -180)" d="M150 182 C144 180 141 184 143 188 C147 189 150 186 150 182 M184 190 C190 189 192 194 189 197 C185 197 183 194 184 190 M161 194 L156 214 M166 195 L166 216 M171 194 L176 214" />
+      </g>
+    </svg>
+  );
+}
+
+// A long dinner table with candles, glasses and little vases of flowers.
+export function LongTable({ className = '' }) {
+  const items = [];
+  for (let i = 0; i < 9; i++) {
+    const x = 100 + i * 100;
+    const kind = i % 3;
+    if (kind === 0) {
+      items.push(
+        <g key={`c${i}`} transform={`translate(${x} 0)`}>
+          <P d="M-4 140 L-4 104 L4 104 L4 140 M-8 140 h16" />
+          <path className="flame" d="M0 86 C-5 94 -4 101 0 101 C4 101 5 94 0 86 Z" />
+        </g>,
+      );
+    } else if (kind === 1) {
+      items.push(
+        <g key={`v${i}`} transform={`translate(${x} 0)`}>
+          <P d="M-7 140 C-12 130 -10 120 -4 114 L-4 108 L4 108 L4 114 C10 120 12 130 7 140 Z" />
+          <P className="leaf-line" d="M0 108 C-2 96 -8 88 -14 84 M0 108 C2 94 8 86 14 82 M0 108 L0 84 M-6 96 C-12 94 -14 98 -11 101 M6 94 C12 92 14 96 11 99" />
+          <circle className="petal" cx="-14" cy="82" r="5" />
+          <circle className="petal alt" cx="14" cy="80" r="5.5" />
+          <circle className="petal" cx="0" cy="78" r="6" />
+        </g>,
+      );
+    } else {
+      items.push(
+        <g key={`g${i}`} transform={`translate(${x} 0)`}>
+          <P d="M-16 116 C-16 128 -4 128 -4 116 Z M-10 126 L-10 139 M-15 140 h10" />
+          <P d="M6 114 C6 128 18 128 18 114 Z M12 126 L12 139 M7 140 h10" />
+        </g>,
+      );
+    }
+  }
+  const backChairs = [];
+  const frontChairs = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 150 + i * 100;
+    backChairs.push(<P key={`b${i}`} d={`M${x - 20} 140 L${x - 20} 112 C${x - 20} 88 ${x + 20} 88 ${x + 20} 112 L${x + 20} 140`} />);
+    const fx = 100 + i * 115;
+    frontChairs.push(
+      <g key={`f${i}`}>
+        <path className="chair-fill" d={`M${fx - 26} 236 L${fx - 26} 186 C${fx - 26} 154 ${fx + 26} 154 ${fx + 26} 186 L${fx + 26} 236 Z`} />
+        <P d={`M${fx - 26} 236 L${fx - 26} 186 C${fx - 26} 154 ${fx + 26} 154 ${fx + 26} 186 L${fx + 26} 236 M${fx - 16} 232 L${fx - 16} 186 C${fx - 16} 168 ${fx + 16} 168 ${fx + 16} 186 L${fx + 16} 232 M${fx - 24} 236 L${fx - 26} 266 M${fx + 24} 236 L${fx + 26} 266`} />
+      </g>,
+    );
+  }
+  return (
+    <svg className={`drawing table ${className}`} viewBox="0 70 1000 210" aria-hidden="true">
+      {backChairs}
+      <path className="cloth-fill" d="M40 140 L960 140 L975 222 C930 230 900 214 860 224 C800 236 760 216 700 228 C640 238 600 218 540 228 C480 238 440 218 380 228 C320 238 280 218 220 228 C160 236 110 220 70 228 L25 222 Z" />
+      <P d="M40 140 L960 140 L975 222 C930 230 900 214 860 224 C800 236 760 216 700 228 C640 238 600 218 540 228 C480 238 440 218 380 228 C320 238 280 218 220 228 C160 236 110 220 70 228 L25 222 Z" />
+      <P d="M40 140 L25 222 M960 140 L975 222 M60 230 L56 262 M944 228 L948 262" />
+      {items}
+      {frontChairs}
+    </svg>
+  );
+}
+
+// A leafy sprig with a couple of small blooms; used as a section divider.
+export function Sprig({ className = '' }) {
+  return (
+    <svg className={`drawing sprig ${className}`} viewBox="0 0 240 40" aria-hidden="true">
+      <P className="leaf-line" d="M8 22 C50 18 80 24 104 20 M136 20 C160 24 190 18 232 22" />
+      <P className="leaf-line" d="M30 20 C26 12 34 8 38 12 C38 17 34 20 30 20 M52 21 C52 29 60 31 62 26 C60 22 56 21 52 21 M76 22 C72 14 80 10 84 14 C84 19 80 22 76 22 M164 22 C168 14 160 10 156 14 C156 19 160 22 164 22 M188 21 C188 29 180 31 178 26 C180 22 184 21 188 21 M210 20 C214 12 206 8 202 12 C202 17 206 20 210 20" />
+      <circle className="petal" cx="120" cy="20" r="7" />
+      <circle className="petal alt" cx="108" cy="26" r="4" />
+      <circle className="petal alt" cx="132" cy="14" r="4" />
+      <P d="M116 18 c2 -3 7 -2 7 2 c-1 4 -6 4 -7 0" />
+    </svg>
+  );
+}
+
+// An olive-like branch that grows from a corner of a section.
+export function Branch({ className = '', flip = false }) {
+  const leaves = [
+    [40, 180, -30], [62, 150, 20], [74, 120, -40], [96, 96, 15], [104, 66, -35],
+    [128, 50, 30], [140, 26, -20], [30, 140, -60], [58, 104, -70],
+  ];
+  return (
+    <svg className={`drawing branch ${className}`} viewBox="0 0 180 220" style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
+      <P className="leaf-line" d="M0 220 C30 180 60 140 100 80 C120 52 140 30 160 10 M42 168 C34 150 30 140 28 128 M70 126 C62 112 58 100 56 90" />
+      {leaves.map(([x, y, a], i) => (
+        <path key={i} pathLength="1000" className={`ln leaf ${i % 3 === 0 ? 'leaf-fill' : ''} leaf-line`} transform={`translate(${x} ${y}) rotate(${a})`} d="M0 0 C6 -8 18 -8 22 0 C18 8 6 8 0 0 Z" />
+      ))}
+      <circle className="petal" cx="150" cy="40" r="6" />
+      <circle className="petal alt" cx="86" cy="76" r="5" />
+      <circle className="petal" cx="24" cy="112" r="4.5" />
+    </svg>
+  );
+}
+
+// Hand-drawn icons for the event cards.
+export function RingsIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="drawing event-icon" aria-hidden="true">
+      <P d="M24 26 C14 26 8 33 9 41 C10 50 18 55 26 54 C35 53 40 46 39 38 C38 31 32 26 24 26 Z" />
+      <P d="M40 26 C31 26 25 32 25 40 C26 49 33 54 41 53 C50 52 56 46 55 38 C54 30 48 26 40 26 Z" />
+      <P d="M20 26 L24 18 L29 26 M21 18 h7 M24 18 L26 12" />
+      <path className="petal" d="M48 14 l2 -4 l2 4 l-2 4 z" />
+    </svg>
+  );
+}
+
+export function GlassesIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="drawing event-icon" aria-hidden="true">
+      <P d="M14 12 L26 14 L24 30 C23 36 15 36 13 30 Z M19 34 L17 52 M11 52 L23 53" />
+      <P d="M50 12 L38 14 L40 30 C41 36 49 36 51 30 Z M45 34 L47 52 M41 53 L53 52" />
+      <P d="M14 22 L25 23 M50 22 L39 23" />
+      <P d="M30 8 L32 4 M34 9 L38 6 M28 10 L25 6" />
+    </svg>
+  );
+}
+
+// A little heart, drawn in one go.
+export function Heart({ className = '' }) {
+  return (
+    <svg className={`drawing heart ${className}`} viewBox="0 0 40 36" aria-hidden="true">
+      <P d="M20 33 C10 25 3 18 4 11 C5 4 14 2 19 9 C20 10 20 10 21 9 C26 2 35 4 36 11 C37 18 30 25 20 33 Z" />
+    </svg>
+  );
+}

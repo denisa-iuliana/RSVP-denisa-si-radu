@@ -1,12 +1,14 @@
 import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
-import { Ornament, EventIcon } from './components/Ornament.jsx';
+import {
+  InkFilter, StringLights, Couple, LongTable, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
+} from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
 const NAV = [
   { href: '#despre', label: 'Despre' },
-  { href: '#oameni', label: 'Oamenii dragi' },
+  { href: '#poveste', label: 'Povestea' },
   { href: '#evenimente', label: 'Evenimente' },
   { href: '#confirmare', label: 'Confirmare' },
 ];
@@ -29,38 +31,84 @@ function Countdown() {
   );
 }
 
+function Photo({ src, caption, i }) {
+  const base = import.meta.env.BASE_URL;
+  return (
+    <figure className={`polaroid tilt-${i % 3}`}>
+      <span className="tape" aria-hidden="true" />
+      <div className="polaroid-img">
+        {src ? (
+          <img src={src.startsWith('http') ? src : base + src} alt={caption} loading="lazy" />
+        ) : (
+          <div className="polaroid-empty">
+            <Heart />
+            <span>fotografie în curând</span>
+          </div>
+        )}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+const ICONS = { ring: RingsIcon, glass: GlassesIcon };
+
 export default function Invitation() {
-  const { couple, people } = content;
+  const { couple, people, story } = content;
   return (
     <>
+      <InkFilter />
       <nav className="topnav">
         {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
       </nav>
 
       <header className="hero">
-        <div className="hero-inner">
-          <p className="hero-kicker">Vă invităm la nunta noastră</p>
-          <h1 className="hero-names">
-            {couple.bride} <span className="amp">&amp;</span> {couple.groom}
-          </h1>
-          <Ornament />
-          <p className="hero-date">{content.dateLabel} · {content.city}</p>
-          <Countdown />
-          <a className="btn btn-light" href="#confirmare">Confirmă prezența</a>
+        <StringLights className="hero-lights" />
+        <div className="hero-grid">
+          <div className="hero-inner">
+            <p className="hero-kicker">Vă invităm la nunta noastră</p>
+            <h1 className="hero-names">
+              {couple.bride} <span className="amp">&amp;</span> {couple.groom}
+            </h1>
+            <Sprig />
+            <p className="hero-date">{content.dateLabel}</p>
+            <p className="hand hero-place">{content.city}</p>
+            <Countdown />
+            <a className="btn btn-primary-sm" href="#confirmare">Confirmă prezența</a>
+          </div>
+          <Reveal className="hero-art">
+            <Couple />
+          </Reveal>
         </div>
       </header>
 
       <main>
-        <Reveal as="section" id="despre" className="section narrow center">
-          <h2>{content.intro.title}</h2>
-          <Ornament />
-          <p className="lead">{content.intro.text}</p>
+        <Reveal as="section" id="despre" className="section center about">
+          <div className="narrow">
+            <h2>{content.intro.title}</h2>
+            <Sprig />
+            <p className="lead">{content.intro.text}</p>
+          </div>
+          <div className="table-wrap">
+            <LongTable />
+            <p className="hand table-caption">{content.tableCaption}</p>
+          </div>
         </Reveal>
 
-        {(people.godparents.length > 0 || people.parents.length > 0) && (
-          <section id="oameni" className="section tinted">
-            <Reveal className="narrow center">
-              <h2>Oamenii dragi</h2>
+        <section id="poveste" className="section tinted with-branches">
+          <Branch className="corner corner-left" />
+          <Branch className="corner corner-right" flip />
+          <Reveal className="narrow center">
+            <h2>{story.title}</h2>
+            <p className="muted">{story.text}</p>
+          </Reveal>
+          <Reveal className="polaroids">
+            {story.photos.map((p, i) => <Photo key={i} i={i} {...p} />)}
+          </Reveal>
+
+          {(people.godparents.length > 0 || people.parents.length > 0) && (
+            <Reveal className="narrow center people" id="oameni">
+              <h2 className="h-small">Oamenii dragi</h2>
               <p className="muted">{people.caption}</p>
               <div className="people-grid">
                 {people.godparents.length > 0 && (
@@ -77,32 +125,35 @@ export default function Invitation() {
                 )}
               </div>
             </Reveal>
-          </section>
-        )}
+          )}
+        </section>
 
         <section id="evenimente" className="section">
           <div className="narrow center">
             <h2>Evenimentele</h2>
-            <Ornament />
+            <Sprig />
           </div>
           <div className="events">
-            {content.events.map((e) => (
-              <Reveal key={e.title} className="event-card">
-                <EventIcon type={e.icon} />
-                <h3>{e.title}</h3>
-                <p className="event-time">{e.time}</p>
-                <p className="event-venue">{e.venue}</p>
-                {e.address && <p className="muted">{e.address}</p>}
-                <a className="btn btn-outline" href={e.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
-              </Reveal>
-            ))}
+            {content.events.map((e) => {
+              const Icon = ICONS[e.icon] || RingsIcon;
+              return (
+                <Reveal key={e.title} className="event-card">
+                  <Icon />
+                  <h3>{e.title}</h3>
+                  <p className="event-time">{e.time}</p>
+                  <p className="event-venue">{e.venue}</p>
+                  {e.address && <p className="muted">{e.address}</p>}
+                  <a className="btn btn-outline" href={e.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 
         <section id="confirmare" className="section tinted">
           <Reveal className="narrow center">
             <h2>{content.rsvp.title}</h2>
-            <Ornament />
+            <Sprig />
             <p className="lead">{content.rsvp.text} <strong>{content.rsvpDeadline}</strong>.</p>
           </Reveal>
           <RsvpForm />
@@ -110,8 +161,10 @@ export default function Invitation() {
       </main>
 
       <footer className="footer">
-        <p className="muted">{content.footer}</p>
+        <StringLights className="footer-lights" count={11} rows={1} sag={50} />
+        <p className="hand">{content.footer}</p>
         <p className="footer-names">{couple.bride} &amp; {couple.groom}</p>
+        <p className="footer-date">18 · 09 · 2027</p>
       </footer>
     </>
   );
