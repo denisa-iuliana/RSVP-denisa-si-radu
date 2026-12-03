@@ -218,18 +218,36 @@ export function Branch({ className = '', flip = false }) {
 }
 
 // Hand-drawn icons for the event cards.
-export function ChurchIcon() {
+// Two interlocking wedding bands with width, one with a diamond.
+function Band({ id }) {
   return (
-    <svg viewBox="0 0 64 64" className="drawing event-icon" aria-hidden="true">
-      <P d="M32 3 L32 13 M28 7 L36 7" />
-      <P d="M32 13 L19 27 L19 56 L45 56 L45 27 Z" />
-      <P d="M16 30 L32 13 L48 30" />
-      <P d="M27 56 L27 46 C27 40 37 40 37 46 L37 56" />
-      <P d="M32 23 C29 23 28 25 28 27 C28 30 30 31 32 31 C34 31 36 30 36 27 C36 25 35 23 32 23 Z" />
-      <P d="M6 56 L58 56" />
-      <P className="leaf-line" d="M12 56 C11 50 12 46 14 43 M14 50 C10 49 9 46 10 44 C13 45 14 47 14 50 M52 56 C53 50 52 46 50 43 M50 50 C54 49 55 46 54 44 C51 45 50 47 50 50" />
-      <circle className="petal" cx="14" cy="42" r="2.4" />
-      <circle className="petal alt" cx="50" cy="42" r="2.4" />
+    <>
+      <path className="ring-fill" fillRule="evenodd" d="M-15 0 a15 13 0 1 0 30 0 a15 13 0 1 0 -30 0 Z M-11.5 0 a11.5 9.5 0 1 0 23 0 a11.5 9.5 0 1 0 -23 0 Z" />
+      <ellipse pathLength="1000" className="ln" rx="15" ry="13" />
+      <ellipse pathLength="1000" className="ln" rx="11.5" ry="9.5" />
+      <P className="ring-shine" d={id === 'a' ? 'M-9 -9 C-6 -11 -2 -12 2 -12' : 'M5 -10 C8 -9 10 -7 12 -5'} />
+    </>
+  );
+}
+
+export function RingsIcon() {
+  const ringA = 'translate(23 39) rotate(-14)';
+  const ringB = 'translate(41 40) rotate(12)';
+  return (
+    <svg viewBox="0 0 64 64" className="drawing event-icon rings" aria-hidden="true">
+      <defs>
+        <clipPath id="ring-front"><rect x="28" y="40" width="14" height="18" /></clipPath>
+      </defs>
+      <g transform={ringA}>
+        <Band id="a" />
+        {/* diamond in its setting */}
+        <path className="ring-fill" d="M-7 -23 L7 -23 L10 -19 L0 -9 L-10 -19 Z" />
+        <P d="M-4 -12.5 L-2 -9 M4 -12.5 L2 -9" />
+        <P d="M-7 -23 L7 -23 L10 -19 L0 -9 L-10 -19 Z M-10 -19 L10 -19 M-3 -23 L-4 -19 L0 -9 M3 -23 L4 -19 L0 -9" />
+      </g>
+      <g transform={ringB}><Band id="b" /></g>
+      <g clipPath="url(#ring-front)"><g transform={ringA}><Band id="a" /></g></g>
+      <P className="ring-shine" d="M46 12 L46 20 M42 16 L50 16 M52 22 L54 24" />
     </svg>
   );
 }

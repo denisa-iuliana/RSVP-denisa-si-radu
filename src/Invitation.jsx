@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, LongTable, Sprig, Branch, ChurchIcon, GlassesIcon, Heart,
+  InkFilter, StringLights, Couple, LongTable, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -51,7 +51,7 @@ function Photo({ src, caption, i }) {
   );
 }
 
-const ICONS = { church: ChurchIcon, glass: GlassesIcon };
+const ICONS = { ring: RingsIcon, glass: GlassesIcon };
 
 export default function Invitation() {
   const { couple, people, story } = content;
@@ -136,7 +136,7 @@ export default function Invitation() {
           </div>
           <div className="events">
             {content.events.map((e) => {
-              const Icon = ICONS[e.icon] || ChurchIcon;
+              const Icon = ICONS[e.icon] || RingsIcon;
               return (
                 <Reveal key={e.title} className="event-card">
                   <Icon />

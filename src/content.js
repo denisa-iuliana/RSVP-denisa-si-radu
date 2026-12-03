@@ -40,7 +40,7 @@ export const content = {
   events: [
     {
       title: 'Cununia religioasă',
-      icon: 'church',
+      icon: 'ring',
       time: 'Sâmbătă, 18 septembrie 2027, ora 16:00', // PLACEHOLDER: time
       venue: 'Numele bisericii',
       address: 'Strada Exemplu nr. 1, Cluj-Napoca',

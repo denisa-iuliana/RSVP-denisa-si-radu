@@ -67,7 +67,8 @@ strong { font-weight: 500; color: var(--terracotta); }
 .drawing .bouquet circle:nth-child(2n) { fill: var(--terracotta); opacity: .7; }
 .drawing .bouquet circle:nth-child(3) { fill: var(--vine); opacity: .55; }
 .drawing .flame { fill: var(--amber); }
-.drawing .cloth-fill { fill: var(--paper); }
+.drawing .cloth-fill, .drawing .ring-fill { fill: var(--paper); }
+.drawing .ring-shine { stroke: var(--amber); stroke-width: 1.2; }
 .drawing .chair-fill { fill: var(--cream); }
 .drawing .bulb { fill: #f6d48f; }
 .drawing .bulb-glow { fill: var(--amber); opacity: .18; animation: twinkle 3.2s ease-in-out infinite; }
