@@ -87,7 +87,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .reveal.is-shown .drawing .bouquet { opacity: 1; }
 .reveal.is-shown .drawing .leaf-fill { opacity: 1; }
 
-.sprig { width: 280px; height: 47px; margin: .4rem auto 1.3rem; }
+.sprig { width: 220px; height: 36px; margin: .5rem auto 1.4rem; }
 
 /* ---------- Navigation ---------- */
 .topnav {

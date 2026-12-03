@@ -259,20 +259,16 @@ function Vine({ p0, c, p1, pattern, scale = 1 }) {
   );
 }
 
-// Small floral garland used as a divider under headings.
+// A leafy sprig with a couple of small blooms; used as a section divider.
 export function Sprig({ className = '' }) {
-  const half = [
-    [0.08, 'bud', 1], [0.16, 'leaf', 1], [0.24, 'flower', -1, 0.8], [0.34, 'bud', 1],
-    [0.42, 'leaf', -1], [0.52, 'flower', 1, 0.9], [0.62, 'leaf', 1], [0.7, 'bud', -1],
-    [0.8, 'flower', -1, 1.05],
-  ];
   return (
-    <svg className={`drawing sprig ${className}`} viewBox="0 0 260 44" aria-hidden="true">
-      <Vine p0={[14, 16]} c={[60, 36]} p1={[122, 26]} pattern={half} />
-      <g transform="translate(260 0) scale(-1 1)">
-        <Vine p0={[14, 16]} c={[60, 36]} p1={[122, 26]} pattern={half} />
-      </g>
-      <Blossom x={130} y={25} r={6.2} rot={18} tint={2} />
+    <svg className={`drawing sprig ${className}`} viewBox="0 0 240 40" aria-hidden="true">
+      <P className="leaf-line" d="M8 22 C50 18 80 24 104 20 M136 20 C160 24 190 18 232 22" />
+      <P className="leaf-line" d="M30 20 C26 12 34 8 38 12 C38 17 34 20 30 20 M52 21 C52 29 60 31 62 26 C60 22 56 21 52 21 M76 22 C72 14 80 10 84 14 C84 19 80 22 76 22 M164 22 C168 14 160 10 156 14 C156 19 160 22 164 22 M188 21 C188 29 180 31 178 26 C180 22 184 21 188 21 M210 20 C214 12 206 8 202 12 C202 17 206 20 210 20" />
+      <circle className="petal" cx="120" cy="20" r="7" />
+      <circle className="petal alt" cx="108" cy="26" r="4" />
+      <circle className="petal alt" cx="132" cy="14" r="4" />
+      <P d="M116 18 c2 -3 7 -2 7 2 c-1 4 -6 4 -7 0" />
     </svg>
   );
 }
