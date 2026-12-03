@@ -117,9 +117,10 @@ export function Couple({ className = '' }) {
 }
 
 // A long dinner table with candles, glasses and little vases of flowers.
-export function LongTable({ className = '' }) {
+export function LongTable({ className = '', places = 9 }) {
+  const W = 100 * (places + 1);
   const items = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < places; i++) {
     const x = 100 + i * 100;
     const kind = i % 3;
     if (kind === 0) {
@@ -150,10 +151,12 @@ export function LongTable({ className = '' }) {
   }
   const backChairs = [];
   const frontChairs = [];
-  for (let i = 0; i < 8; i++) {
+  const seats = places - 1;
+  const gap = (W - 200) / (seats - 1);
+  for (let i = 0; i < seats; i++) {
     const x = 150 + i * 100;
     backChairs.push(<P key={`b${i}`} d={`M${x - 20} 140 L${x - 20} 112 C${x - 20} 88 ${x + 20} 88 ${x + 20} 112 L${x + 20} 140`} />);
-    const fx = 100 + i * 115;
+    const fx = 100 + i * gap;
     frontChairs.push(
       <g key={`f${i}`}>
         <path className="chair-fill" d={`M${fx - 26} 236 L${fx - 26} 186 C${fx - 26} 154 ${fx + 26} 154 ${fx + 26} 186 L${fx + 26} 236 Z`} />
@@ -161,12 +164,20 @@ export function LongTable({ className = '' }) {
       </g>,
     );
   }
+  // Tablecloth with a softly wavy hem.
+  let cloth = `M40 140 L${W - 40} 140 L${W - 25} 222`;
+  for (let x = W - 25, k = 0; x > 25; k++) {
+    const nx = Math.max(25, x - 120);
+    cloth += ` C${x - 40} ${k % 2 ? 214 : 234} ${nx + 40} ${k % 2 ? 236 : 216} ${nx} 226`;
+    x = nx;
+  }
+  cloth += ' Z';
   return (
-    <svg className={`drawing table ${className}`} viewBox="0 70 1000 210" aria-hidden="true">
+    <svg className={`drawing table ${className}`} viewBox={`0 70 ${W} 210`} aria-hidden="true">
       {backChairs}
-      <path className="cloth-fill" d="M40 140 L960 140 L975 222 C930 230 900 214 860 224 C800 236 760 216 700 228 C640 238 600 218 540 228 C480 238 440 218 380 228 C320 238 280 218 220 228 C160 236 110 220 70 228 L25 222 Z" />
-      <P d="M40 140 L960 140 L975 222 C930 230 900 214 860 224 C800 236 760 216 700 228 C640 238 600 218 540 228 C480 238 440 218 380 228 C320 238 280 218 220 228 C160 236 110 220 70 228 L25 222 Z" />
-      <P d="M40 140 L25 222 M960 140 L975 222 M60 230 L56 262 M944 228 L948 262" />
+      <path className="cloth-fill" d={cloth} />
+      <P d={cloth} />
+      <P d={`M40 140 L25 222 M${W - 40} 140 L${W - 25} 222 M60 230 L56 262 M${W - 56} 228 L${W - 52} 262`} />
       {items}
       {frontChairs}
     </svg>
