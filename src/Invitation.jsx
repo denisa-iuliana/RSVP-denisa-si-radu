@@ -116,6 +116,9 @@ export default function Invitation() {
                   <div className="people-card">
                     <h3>Împreună cu nașii</h3>
                     {people.godparents.map((p) => <p key={p}>{p}</p>)}
+                    {people.godparentsImage && (
+                      <img className="people-art" src={import.meta.env.BASE_URL + people.godparentsImage} alt="" loading="lazy" />
+                    )}
                   </div>
                 )}
                 {people.parents.length > 0 && (
