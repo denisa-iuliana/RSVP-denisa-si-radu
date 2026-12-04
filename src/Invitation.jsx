@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, LongTable, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
+  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -90,8 +90,7 @@ export default function Invitation() {
             <p className="lead">{content.intro.text}</p>
           </div>
           <div className="table-wrap">
-            <LongTable className="table-lg" />
-            <LongTable className="table-sm" places={7} />
+            <img className="table-art" src={import.meta.env.BASE_URL + content.tableImage} alt="" loading="lazy" />
             <p className="hand table-caption">{content.tableCaption}</p>
           </div>
         </Reveal>

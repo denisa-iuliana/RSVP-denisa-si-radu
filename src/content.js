@@ -15,6 +15,8 @@ export const content = {
   },
 
   // Handwritten line under the long-table drawing.
+  // Hand-drawn long table (file in public/images/).
+  tableImage: 'images/long-table.png',
   tableCaption: 'o masă lungă, oameni dragi și multă bucurie',
 
   // Our photos. Put image files in public/photos/ and list them here, e.g.
