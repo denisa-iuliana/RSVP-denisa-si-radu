@@ -28,7 +28,7 @@ export const content = {
     photos: [
       { src: 'photos/cum-ne-am-cunoscut.jpg', caption: 'cum ne-am cunoscut', year: '2014' },
       { src: 'photos/cererea.jpg', caption: 'cererea', year: '2024' },
-      { src: '', caption: 'noi doi' },
+      { src: 'photos/noi-doi.jpg', caption: 'noi doi', year: 'Prezent' },
     ],
   },
 
