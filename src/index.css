@@ -309,8 +309,8 @@ strong { font-weight: 500; color: var(--terracotta); }
   .table-wrap .table-lg { display: none; }
   .table-wrap .table-sm { display: block; }
   .polaroids { gap: 1.1rem .8rem; }
-  .polaroid { width: 43vw; padding: 8px 8px 4px; }
-  .polaroid figcaption { font-size: 1.15rem; }
+  .polaroid { width: calc(50vw - 32px); padding: 7px 7px 4px; }
+  .polaroid figcaption { font-size: 1.05rem; line-height: 1.15; }
   .polaroid-empty { font-size: 1rem; }
   .polaroid-empty .heart { width: 32px; height: 30px; }
   .lights .ln { stroke-width: 2; }
