@@ -20,12 +20,13 @@ export const content = {
   tableCaption: 'o masă lungă, oameni dragi și multă bucurie',
 
   // Our photos. Put image files in public/photos/ and list them here, e.g.
-  // { src: 'photos/noi-1.jpg', caption: 'Prima vacanță' }. Empty src shows a placeholder frame.
+  // { src: 'photos/noi-1.jpg', caption: 'Prima vacanță', year: '2016' }.
+  // Photos are cropped to 4:5 (portrait) so every frame is the same size. Empty src shows a placeholder frame.
   story: {
     title: 'Povestea noastră',
     text: 'Câteva momente de-ale noastre, până ne vedem la masă.',
     photos: [
-      { src: '', caption: 'cum ne-am cunoscut' },
+      { src: 'photos/cum-ne-am-cunoscut.jpg', caption: 'cum ne-am cunoscut', year: '2014' },
       { src: '', caption: 'cererea' },
       { src: '', caption: 'noi doi' },
     ],

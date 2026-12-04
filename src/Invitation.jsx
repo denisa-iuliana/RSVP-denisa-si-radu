@@ -31,7 +31,7 @@ function Countdown() {
   );
 }
 
-function Photo({ src, caption, i }) {
+function Photo({ src, caption, year, i }) {
   const base = import.meta.env.BASE_URL;
   return (
     <figure className={`polaroid tilt-${i % 3}`}>
@@ -46,7 +46,11 @@ function Photo({ src, caption, i }) {
           </div>
         )}
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
+      <figcaption>
+        {caption}
+        {/* always reserve the year line so every frame is the same height */}
+        <span className="polaroid-year">{year || '\u00a0'}</span>
+      </figcaption>
     </figure>
   );
 }

@@ -211,6 +211,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .polaroid-empty .heart { width: 46px; height: 42px; }
 .polaroid-empty .heart path { stroke: var(--terracotta); }
 .polaroid figcaption { font-family: var(--hand); font-size: 1.45rem; color: var(--vine); text-align: center; padding: .4rem 0 .2rem; }
+.polaroid-year { display: block; font-family: var(--serif); font-size: .95rem; letter-spacing: .18em; color: var(--terracotta); line-height: 1.2; }
 
 .people { margin-top: clamp(3.5rem, 8vw, 5rem); position: relative; z-index: 1; }
 .h-small { font-size: clamp(1.9rem, 4vw, 2.4rem); }
