@@ -15,17 +15,20 @@ export const content = {
   },
 
   // Handwritten line under the long-table drawing.
+  // Hand-drawn long table (file in public/images/).
+  tableImage: 'images/long-table.png',
   tableCaption: 'o masă lungă, oameni dragi și multă bucurie',
 
   // Our photos. Put image files in public/photos/ and list them here, e.g.
-  // { src: 'photos/noi-1.jpg', caption: 'Prima vacanță' }. Empty src shows a placeholder frame.
+  // { src: 'photos/noi-1.jpg', caption: 'Prima vacanță', year: '2016' }.
+  // Photos are cropped to 4:5 (portrait) so every frame is the same size. Empty src shows a placeholder frame.
   story: {
     title: 'Povestea noastră',
     text: 'Câteva momente de-ale noastre, până ne vedem la masă.',
     photos: [
-      { src: '', caption: 'cum ne-am cunoscut' },
-      { src: '', caption: 'cererea' },
-      { src: '', caption: 'noi doi' },
+      { src: 'photos/cum-ne-am-cunoscut.jpg', caption: 'cum ne-am cunoscut', year: '2014' },
+      { src: 'photos/cererea.jpg', caption: 'cererea', year: '2024' },
+      { src: 'photos/noi-doi.jpg', caption: 'noi doi', year: 'Prezent' },
     ],
   },
 
@@ -35,7 +38,9 @@ export const content = {
     godparents: ['Maria & Paul Rus'],
     parents: [],
     // Drawing shown under the godparents' names (file in public/images/).
-    godparentsImage: 'images/dancing-friends.png',
+    godparentsImage: 'images/friends-table.png',
+    // Second card under the godparents. Set to null to hide it.
+    friends: { title: 'Și familiile noastre', image: 'images/dancing-guests.png' },
   },
 
   // PLACEHOLDER: events. mapUrl can be any Google Maps link.

@@ -161,6 +161,20 @@ strong { font-weight: 500; color: var(--terracotta); }
 .table-wrap { max-width: 980px; margin: 2.5rem auto 0; }
 .table-wrap .table { width: 100%; height: auto; }
 .table-caption { margin-top: .6rem; }
+.table-art { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+/* The sketch "draws itself" left to right, like a pen moving across the paper */
+.reveal .table-art {
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.reveal.is-shown .table-art { animation: sketch-in 3.2s cubic-bezier(.45, .05, .3, 1) .3s both; }
+@keyframes sketch-in {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
 .table-wrap .table-sm { display: none; }
 
 /* Corner branches */
@@ -197,6 +211,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .polaroid-empty .heart { width: 46px; height: 42px; }
 .polaroid-empty .heart path { stroke: var(--terracotta); }
 .polaroid figcaption { font-family: var(--hand); font-size: 1.45rem; color: var(--vine); text-align: center; padding: .4rem 0 .2rem; }
+.polaroid-year { display: block; font-family: var(--serif); font-size: .95rem; letter-spacing: .18em; color: var(--terracotta); line-height: 1.2; }
 
 .people { margin-top: clamp(3.5rem, 8vw, 5rem); position: relative; z-index: 1; }
 .h-small { font-size: clamp(1.9rem, 4vw, 2.4rem); }
@@ -204,8 +219,9 @@ strong { font-weight: 500; color: var(--terracotta); }
 .people-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 1.8rem 1.2rem; }
 .people-card h3 { color: var(--terracotta); font-size: 1.3rem; font-style: italic; }
 .people-card p { font-family: var(--serif); font-size: 1.35rem; margin: 0; color: var(--vine); }
-.people-grid:has(> .people-card:only-child) { grid-template-columns: minmax(0, 300px); justify-content: center; }
-.people-grid:has(> .people-card:only-child) .people-card { padding: 1.3rem 1rem 1.1rem; }
+.people-grid { grid-template-columns: minmax(0, 300px); justify-content: center; }
+.people-grid .people-card { padding: 1.3rem 1rem 1.1rem; }
+.people-art.people-art-wide { max-width: 250px; }
 .people-art { display: block; width: 100%; max-width: 170px; height: auto; margin: .8rem auto 0; }
 
 .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; max-width: 900px; margin: 0 auto; }
@@ -274,6 +290,7 @@ strong { font-weight: 500; color: var(--terracotta); }
   .reveal .drawing .ln, .reveal.is-shown .drawing .ln { animation: none; stroke-dashoffset: 0; }
   .reveal .drawing .petal, .reveal .drawing .bouquet, .reveal .drawing .flame { transition: none; opacity: .85; }
   .drawing .bulb-glow { animation: none; }
+  .reveal .table-art, .reveal.is-shown .table-art { animation: none; -webkit-mask-image: none; mask-image: none; }
 }
 
 @media (max-width: 820px) {
@@ -292,8 +309,8 @@ strong { font-weight: 500; color: var(--terracotta); }
   .table-wrap .table-lg { display: none; }
   .table-wrap .table-sm { display: block; }
   .polaroids { gap: 1.1rem .8rem; }
-  .polaroid { width: 43vw; padding: 8px 8px 4px; }
-  .polaroid figcaption { font-size: 1.15rem; }
+  .polaroid { width: calc(50vw - 32px); padding: 7px 7px 4px; }
+  .polaroid figcaption { font-size: 1.05rem; line-height: 1.15; }
   .polaroid-empty { font-size: 1rem; }
   .polaroid-empty .heart { width: 32px; height: 30px; }
   .lights .ln { stroke-width: 2; }

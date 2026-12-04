@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, LongTable, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
+  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -31,7 +31,7 @@ function Countdown() {
   );
 }
 
-function Photo({ src, caption, i }) {
+function Photo({ src, caption, year, i }) {
   const base = import.meta.env.BASE_URL;
   return (
     <figure className={`polaroid tilt-${i % 3}`}>
@@ -46,7 +46,11 @@ function Photo({ src, caption, i }) {
           </div>
         )}
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
+      <figcaption>
+        {caption}
+        {/* always reserve the year line so every frame is the same height */}
+        <span className="polaroid-year">{year || '\u00a0'}</span>
+      </figcaption>
     </figure>
   );
 }
@@ -90,8 +94,7 @@ export default function Invitation() {
             <p className="lead">{content.intro.text}</p>
           </div>
           <div className="table-wrap">
-            <LongTable className="table-lg" />
-            <LongTable className="table-sm" places={7} />
+            <img className="table-art" src={import.meta.env.BASE_URL + content.tableImage} alt="" loading="lazy" />
             <p className="hand table-caption">{content.tableCaption}</p>
           </div>
         </Reveal>
@@ -107,7 +110,7 @@ export default function Invitation() {
             {story.photos.map((p, i) => <Photo key={i} i={i} {...p} />)}
           </Reveal>
 
-          {(people.godparents.length > 0 || people.parents.length > 0) && (
+          {(people.godparents.length > 0 || people.friends || people.parents.length > 0) && (
             <Reveal className="narrow center people" id="oameni">
               <h2 className="h-small">Oamenii dragi</h2>
               <p className="muted">{people.caption}</p>
@@ -118,6 +121,14 @@ export default function Invitation() {
                     {people.godparents.map((p) => <p key={p}>{p}</p>)}
                     {people.godparentsImage && (
                       <img className="people-art" src={import.meta.env.BASE_URL + people.godparentsImage} alt="" loading="lazy" />
+                    )}
+                  </div>
+                )}
+                {people.friends && (
+                  <div className="people-card">
+                    <h3>{people.friends.title}</h3>
+                    {people.friends.image && (
+                      <img className="people-art people-art-wide" src={import.meta.env.BASE_URL + people.friends.image} alt="" loading="lazy" />
                     )}
                   </div>
                 )}

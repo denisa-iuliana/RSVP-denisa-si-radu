@@ -249,6 +249,18 @@ function Vine({ p0, c, p1, pattern, scale = 1 }) {
     if (kind === 'flower') out.push(<Blossom key={i} x={ox} y={oy} r={4.6 * s} rot={i * 23} tint={i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0} />);
     else if (kind === 'bud') out.push(<circle key={i} pathLength="1000" className="ln bloom" cx={ox} cy={oy} r={1.7 * s} />);
     else if (kind === 'leaf') out.push(<Leaf key={i} x={x} y={y} a={a - 55 * side} len={12 * s} />);
+    else if (kind === 'loop') out.push(
+      <path key={i} pathLength="1000" className="ln leaf-line" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(1 ${side})`}
+        d={`M0 0 C${-5 * s} ${-11 * s} ${6 * s} ${-17 * s} ${11 * s} ${-11 * s} C${11 * s} ${-4 * s} ${6 * s} 0 0 0`} />,
+    );
+    else if (kind === 'dots') out.push(
+      <g key={i}>
+        <circle className="petal" cx={ox} cy={oy} r={5 * s} />
+        <circle pathLength="1000" className="ln" cx={ox} cy={oy} r={2 * s} />
+        <circle className="petal alt" cx={ox + 9 * s} cy={oy - 5 * s} r={2.6 * s} />
+        <circle className="petal alt" cx={ox - 8 * s} cy={oy + 6 * s} r={2.6 * s} />
+      </g>,
+    );
     else if (kind === 'bells') out.push(<Bells key={i} x={x} y={y} a={a - 10 * side} flip={side} size={s} />);
   });
   return (
@@ -275,15 +287,17 @@ export function Sprig({ className = '' }) {
 
 // A curved garland with blossoms and lily-of-the-valley that hugs a corner.
 export function Branch({ className = '', flip = false }) {
+  // Same style as the heading divider: a thin sage line with little loop
+  // leaves and a terracotta/apricot dot cluster.
   const pattern = [
-    [0.04, 'bud', 1], [0.08, 'leaf', -1], [0.12, 'flower', -1, 1], [0.18, 'leaf', 1], [0.24, 'flower', 1, 0.8],
-    [0.29, 'bud', -1], [0.35, 'flower', -1, 1.1], [0.4, 'leaf', 1], [0.44, 'leaf', -1], [0.5, 'bells', 1],
-    [0.58, 'flower', -1, 0.95], [0.63, 'bud', 1], [0.68, 'leaf', 1], [0.74, 'flower', 1, 1.1],
-    [0.8, 'leaf', -1], [0.85, 'bud', -1], [0.9, 'flower', -1, 0.8], [0.95, 'bud', 1], [0.98, 'leaf', 1],
+    [0.05, 'loop', 1], [0.14, 'loop', -1], [0.23, 'loop', 1], [0.32, 'loop', -1],
+    [0.44, 'dots', 1],
+    [0.56, 'loop', 1], [0.65, 'loop', -1], [0.74, 'loop', 1], [0.83, 'loop', -1],
+    [0.93, 'dots', -1, 0.7],
   ];
   return (
     <svg className={`drawing branch ${className}`} viewBox="0 0 200 200" style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
-      <Vine p0={[8, 192]} c={[20, 30]} p1={[192, 12]} pattern={pattern} scale={1.4} />
+      <Vine p0={[8, 192]} c={[20, 30]} p1={[192, 12]} pattern={pattern} scale={1.5} />
     </svg>
   );
 }
