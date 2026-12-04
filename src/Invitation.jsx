@@ -106,7 +106,7 @@ export default function Invitation() {
             {story.photos.map((p, i) => <Photo key={i} i={i} {...p} />)}
           </Reveal>
 
-          {(people.godparents.length > 0 || people.parents.length > 0) && (
+          {(people.godparents.length > 0 || people.friends || people.parents.length > 0) && (
             <Reveal className="narrow center people" id="oameni">
               <h2 className="h-small">Oamenii dragi</h2>
               <p className="muted">{people.caption}</p>
@@ -117,6 +117,14 @@ export default function Invitation() {
                     {people.godparents.map((p) => <p key={p}>{p}</p>)}
                     {people.godparentsImage && (
                       <img className="people-art" src={import.meta.env.BASE_URL + people.godparentsImage} alt="" loading="lazy" />
+                    )}
+                  </div>
+                )}
+                {people.friends && (
+                  <div className="people-card">
+                    <h3>{people.friends.title}</h3>
+                    {people.friends.image && (
+                      <img className="people-art people-art-wide" src={import.meta.env.BASE_URL + people.friends.image} alt="" loading="lazy" />
                     )}
                   </div>
                 )}

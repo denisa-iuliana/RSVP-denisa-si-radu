@@ -218,8 +218,9 @@ strong { font-weight: 500; color: var(--terracotta); }
 .people-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 1.8rem 1.2rem; }
 .people-card h3 { color: var(--terracotta); font-size: 1.3rem; font-style: italic; }
 .people-card p { font-family: var(--serif); font-size: 1.35rem; margin: 0; color: var(--vine); }
-.people-grid:has(> .people-card:only-child) { grid-template-columns: minmax(0, 300px); justify-content: center; }
-.people-grid:has(> .people-card:only-child) .people-card { padding: 1.3rem 1rem 1.1rem; }
+.people-grid { grid-template-columns: minmax(0, 300px); justify-content: center; }
+.people-grid .people-card { padding: 1.3rem 1rem 1.1rem; }
+.people-art.people-art-wide { max-width: 250px; }
 .people-art { display: block; width: 100%; max-width: 170px; height: auto; margin: .8rem auto 0; }
 
 .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; max-width: 900px; margin: 0 auto; }

@@ -38,6 +38,8 @@ export const content = {
     parents: [],
     // Drawing shown under the godparents' names (file in public/images/).
     godparentsImage: 'images/friends-table.png',
+    // Second card under the godparents. Set to null to hide it.
+    friends: { title: 'Și toți oamenii dragi nouă', image: 'images/dancing-guests.png' },
   },
 
   // PLACEHOLDER: events. mapUrl can be any Google Maps link.
