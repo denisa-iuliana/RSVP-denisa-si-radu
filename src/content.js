@@ -27,7 +27,7 @@ export const content = {
     text: 'Câteva momente de-ale noastre, până ne vedem la masă.',
     photos: [
       { src: 'photos/cum-ne-am-cunoscut.jpg', caption: 'cum ne-am cunoscut', year: '2014' },
-      { src: '', caption: 'cererea' },
+      { src: 'photos/cererea.jpg', caption: 'cererea', year: '2024' },
       { src: '', caption: 'noi doi' },
     ],
   },
