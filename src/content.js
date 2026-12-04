@@ -37,7 +37,7 @@ export const content = {
     godparents: ['Maria & Paul Rus'],
     parents: [],
     // Drawing shown under the godparents' names (file in public/images/).
-    godparentsImage: 'images/dancing-friends.png',
+    godparentsImage: 'images/friends-table.png',
   },
 
   // PLACEHOLDER: events. mapUrl can be any Google Maps link.
