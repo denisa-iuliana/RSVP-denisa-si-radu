@@ -50,7 +50,6 @@ export const content = {
     { title: 'Petrecerea', icon: 'glass', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 19:00' },
   ],
   location: {
-    title: 'Locația',
     venue: 'Cireșul Sălbatic',
     address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',

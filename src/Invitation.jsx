@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, PinIcon, Heart,
+  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -154,8 +154,6 @@ export default function Invitation() {
                 const l = content.location;
                 return (
                   <div key="location" className="event-col event-location">
-                    <PinIcon />
-                    <h3>{l.title}</h3>
                     <p className="event-venue">{l.venue}</p>
                     {l.address && <p className="muted">{l.address}</p>}
                     <a className="btn btn-outline" href={l.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>

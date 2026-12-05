@@ -228,13 +228,15 @@ strong { font-weight: 500; color: var(--terracotta); }
   display: grid; grid-template-columns: 1fr 1fr;
   max-width: 860px; margin: 0 auto;
   background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px;
-  padding: 2.4rem 2rem; text-align: center;
+  padding: 2.2rem 2rem 1.8rem; text-align: center;
   box-shadow: 6px 6px 0 var(--apricot-soft);
 }
-.event-col { padding: .4rem 1.2rem 2rem; }
+.event-col { padding: .4rem 1.2rem 1.6rem; }
 .event-col:nth-child(2) { border-left: 1.5px solid var(--line); }
-.event-location { grid-column: 1 / -1; border-top: 1.5px solid var(--line); padding-top: 2rem; padding-bottom: .4rem; }
-.event-location .event-icon { width: 48px; height: 48px; }
+.event-location { grid-column: 1 / -1; padding-top: 1rem; padding-bottom: 0; }
+.event-location .event-venue { font-size: 1.2rem; }
+.event-location .muted { font-size: .9rem; margin-bottom: 0; }
+.event-location .btn { margin-top: .7rem; padding: .45rem 1.3rem; font-size: .68rem; }
 .event-icon { width: 64px; height: 64px; margin: 0 auto .6rem; }
 .event-time { font-weight: 400; color: var(--sage-dark); margin-bottom: 0; }
 .event-hour { display: inline-block; margin-top: .35rem; font-family: var(--serif); font-size: 1.5rem; color: var(--vine); }
@@ -244,6 +246,7 @@ strong { font-weight: 500; color: var(--terracotta); }
   .events-card { grid-template-columns: 1fr; padding: .6rem 1.4rem; max-width: 460px; }
   .event-col { padding: 1.8rem 0; }
   .event-col:nth-child(2) { border-left: 0; border-top: 1.5px solid var(--line); }
+  .event-location { padding: 0 0 1.6rem; }
 }
 
 /* RSVP form */
