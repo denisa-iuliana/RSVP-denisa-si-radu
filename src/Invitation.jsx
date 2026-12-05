@@ -149,7 +149,7 @@ export default function Invitation() {
             <Sprig />
           </div>
           <Reveal className="events-card">
-            {[content.events[0], 'location', content.events[1]].map((e) => {
+            {[...content.events, 'location'].map((e) => {
               if (e === 'location') {
                 const l = content.location;
                 return (
