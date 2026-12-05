@@ -3,8 +3,8 @@
 
 export const content = {
   couple: { bride: 'Denisa', groom: 'Radu' },
-  // Wedding date and time: the countdown runs to the start of the ceremony (16:30).
-  weddingDate: '2027-09-18T16:30:00',
+  // Wedding date and time: the countdown runs to the start of the ceremony (16:00).
+  weddingDate: '2027-09-18T16:00:00',
   dateLabel: '18 septembrie 2027',
   city: 'Cireșul Sălbatic', // shown under the date at the top
   rsvpDeadline: '1 mai 2027', // PLACEHOLDER
@@ -46,8 +46,8 @@ export const content = {
   // Events, shown in one card: ceremony on the left, party on the right,
   // and the shared location (with the map button) in the middle.
   events: [
-    { title: 'Cununia religioasă', icon: 'ring', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 16:30' },
-    { title: 'Petrecerea', icon: 'glass', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 19:00' },
+    { title: 'Cununia religioasă', icon: 'ring', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 16:00' },
+    { title: 'Petrecerea', icon: 'glass', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 18:00' },
   ],
   location: {
     venue: 'Cireșul Sălbatic',
