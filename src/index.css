@@ -242,11 +242,17 @@ strong { font-weight: 500; color: var(--terracotta); }
 .event-hour { display: inline-block; margin-top: .35rem; font-family: var(--serif); font-size: 1.5rem; color: var(--vine); }
 .event-venue { font-family: var(--serif); font-size: 1.4rem; margin-bottom: .1em; color: var(--vine); }
 .event-col .btn { margin-top: 1rem; }
-@media (max-width: 820px) {
-  .events-card { grid-template-columns: 1fr; padding: .6rem 1.4rem; max-width: 460px; }
-  .event-col { padding: 1.8rem 0; }
-  .event-col:nth-child(2) { border-left: 0; border-top: 1.5px solid var(--line); }
-  .event-location { padding: 0 0 1.6rem; }
+@media (max-width: 560px) {
+  .events-card { padding: 1.6rem .6rem 1.4rem; }
+  .event-col { padding: .2rem .7rem 1.2rem; }
+  .event-col .event-icon { width: 48px; height: 48px; margin-bottom: .4rem; }
+  .event-col h3 { font-size: 1.25rem; line-height: 1.15; min-height: 2.3em; display: flex; align-items: flex-end; justify-content: center; }
+  .event-time { line-height: 1.4; }
+  .event-time { font-size: .85rem; }
+  .event-hour { font-size: 1.3rem; }
+  .event-location { padding: .6rem .4rem 0; }
+  .event-location .event-venue { font-size: 1.25rem; }
+  .event-location .muted { font-size: .9rem; }
 }
 
 /* RSVP form */
