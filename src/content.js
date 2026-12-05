@@ -3,7 +3,7 @@
 
 export const content = {
   couple: { bride: 'Denisa', groom: 'Radu' },
-  // Wedding date. PLACEHOLDER: the start time (16:00) is a guess.
+  // Wedding date and time: the countdown runs to the start of the ceremony (16:00).
   weddingDate: '2027-09-18T16:00:00',
   dateLabel: '18 septembrie 2027',
   city: 'Cireșul Sălbatic', // shown under the date at the top
@@ -43,25 +43,17 @@ export const content = {
     friends: { title: 'Și familiile noastre', image: 'images/dancing-guests.png' },
   },
 
-  // PLACEHOLDER: events. mapUrl can be any Google Maps link.
+  // Events, shown in one card: ceremony on the left, party on the right,
+  // and the shared location (with the map button) in the middle.
   events: [
-    {
-      title: 'Cununia religioasă',
-      icon: 'ring',
-      time: 'Sâmbătă, 18 septembrie 2027, ora 16:00',
-      venue: 'Cireșul Sălbatic',
-      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
-    },
-    {
-      title: 'Petrecerea',
-      icon: 'glass',
-      time: 'Sâmbătă, 18 septembrie 2027, ora 18:00',
-      venue: 'Cireșul Sălbatic',
-      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
-    },
+    { title: 'Cununia religioasă', icon: 'ring', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 16:00' },
+    { title: 'Petrecerea', icon: 'glass', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 18:00' },
   ],
+  location: {
+    venue: 'Cireșul Sălbatic',
+    address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
+  },
 
   rsvp: {
     title: 'Confirmare',

@@ -122,7 +122,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .hero-names { font-family: var(--script); font-weight: 400; color: var(--vine); font-size: clamp(3.6rem, 9vw, 6.4rem); margin: .1em 0 0; }
 .hero-names .amp { font-size: .7em; color: var(--terracotta); }
 .hero-date { font-family: var(--serif); font-size: 1.6rem; letter-spacing: .06em; color: var(--vine); margin: 0; }
-.hero-place { margin: 0; }
+.hero-place { margin: .1em 0 0; font-family: var(--script); font-size: clamp(2.3rem, 5vw, 3rem); line-height: 1.1; color: var(--terracotta); }
 .hero-art { order: -1; max-width: 230px; width: 100%; margin-bottom: .6rem; }
 .hero-art .couple { width: 100%; height: auto; }
 
@@ -224,16 +224,36 @@ strong { font-weight: 500; color: var(--terracotta); }
 .people-art.people-art-wide { max-width: 250px; }
 .people-art { display: block; width: 100%; max-width: 170px; height: auto; margin: .8rem auto 0; }
 
-.events { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; max-width: 900px; margin: 0 auto; }
-.event-card {
+.events-card {
+  display: grid; grid-template-columns: 1fr 1fr;
+  max-width: 860px; margin: 0 auto;
   background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px;
-  padding: 2.4rem 1.6rem; text-align: center;
+  padding: 2.2rem 2rem 1.8rem; text-align: center;
   box-shadow: 6px 6px 0 var(--apricot-soft);
 }
+.event-col { padding: .4rem 1.2rem 1.6rem; }
+.event-col:nth-child(2) { border-left: 1.5px solid var(--line); }
+.event-location { grid-column: 1 / -1; padding-top: 1rem; padding-bottom: 0; }
+.event-location .event-venue { font-size: 1.35rem; }
+.event-location .muted { font-size: 1rem; margin-bottom: 0; }
+.event-location .btn { margin-top: .8rem; padding: .5rem 1.4rem; font-size: .74rem; }
 .event-icon { width: 64px; height: 64px; margin: 0 auto .6rem; }
-.event-time { font-weight: 400; color: var(--sage-dark); }
+.event-time { font-weight: 400; color: var(--sage-dark); margin-bottom: 0; }
+.event-hour { display: inline-block; margin-top: .35rem; font-family: var(--serif); font-size: 1.5rem; color: var(--vine); }
 .event-venue { font-family: var(--serif); font-size: 1.4rem; margin-bottom: .1em; color: var(--vine); }
-.event-card .btn { margin-top: 1rem; }
+.event-col .btn { margin-top: 1rem; }
+@media (max-width: 560px) {
+  .events-card { padding: 1.6rem .6rem 1.4rem; }
+  .event-col { padding: .2rem .7rem 1.2rem; }
+  .event-col .event-icon { width: 48px; height: 48px; margin-bottom: .4rem; }
+  .event-col h3 { font-size: 1.25rem; line-height: 1.15; min-height: 2.3em; display: flex; align-items: flex-end; justify-content: center; }
+  .event-time { line-height: 1.4; }
+  .event-time { font-size: .85rem; }
+  .event-hour { font-size: 1.3rem; }
+  .event-location { padding: .6rem .4rem 0; }
+  .event-location .event-venue { font-size: 1.25rem; }
+  .event-location .muted { font-size: .9rem; }
+}
 
 /* RSVP form */
 .rsvp-card {
@@ -278,6 +298,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .footer-lights { position: absolute; top: 0; left: 0; width: 100%; height: 110px; }
 .footer .drawing .ln { stroke: var(--apricot-soft); }
 .footer .hand { color: var(--apricot); }
+.footer-sign { font-family: var(--script); font-size: 2.2rem; line-height: 1.1; color: var(--apricot); margin: 0 0 .2rem; }
 .footer-names { font-family: var(--script); font-size: 3rem; color: var(--cream); margin: 0; }
 .footer-date { letter-spacing: .3em; font-size: .85rem; color: var(--apricot-soft); }
 

@@ -76,7 +76,7 @@ export default function Invitation() {
             </h1>
             <Sprig />
             <p className="hero-date">{content.dateLabel}</p>
-            <p className="hand hero-place">{content.city}</p>
+            <p className="hero-place">{content.city}</p>
             <Countdown />
             <a className="btn btn-primary-sm" href="#confirmare">Confirmă prezența</a>
           </div>
@@ -148,21 +148,28 @@ export default function Invitation() {
             <h2>Evenimente</h2>
             <Sprig />
           </div>
-          <div className="events">
-            {content.events.map((e) => {
+          <Reveal className="events-card">
+            {[...content.events, 'location'].map((e) => {
+              if (e === 'location') {
+                const l = content.location;
+                return (
+                  <div key="location" className="event-col event-location">
+                    <p className="event-venue">{l.venue}</p>
+                    {l.address && <p className="muted">{l.address}</p>}
+                    <a className="btn btn-outline" href={l.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
+                  </div>
+                );
+              }
               const Icon = ICONS[e.icon] || RingsIcon;
               return (
-                <Reveal key={e.title} className="event-card">
+                <div key={e.title} className="event-col">
                   <Icon />
                   <h3>{e.title}</h3>
-                  <p className="event-time">{e.time}</p>
-                  <p className="event-venue">{e.venue}</p>
-                  {e.address && <p className="muted">{e.address}</p>}
-                  <a className="btn btn-outline" href={e.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
-                </Reveal>
+                  <p className="event-time">{e.date}<br /><span className="event-hour">{e.time}</span></p>
+                </div>
               );
             })}
-          </div>
+          </Reveal>
         </section>
 
         <section id="confirmare" className="section tinted">
@@ -177,7 +184,7 @@ export default function Invitation() {
 
       <footer className="footer">
         <StringLights className="footer-lights" count={11} rows={1} sag={50} />
-        <p className="hand">{content.footer}</p>
+        <p className="footer-sign">{content.footer}</p>
         <p className="footer-names">{couple.bride} &amp; {couple.groom}</p>
         <p className="footer-date">18 · 09 · 2027</p>
       </footer>
