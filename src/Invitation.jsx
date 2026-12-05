@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
+  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, PinIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -148,21 +148,30 @@ export default function Invitation() {
             <h2>Evenimente</h2>
             <Sprig />
           </div>
-          <div className="events">
-            {content.events.map((e) => {
+          <Reveal className="events-card">
+            {[content.events[0], 'location', content.events[1]].map((e) => {
+              if (e === 'location') {
+                const l = content.location;
+                return (
+                  <div key="location" className="event-col event-location">
+                    <PinIcon />
+                    <h3>{l.title}</h3>
+                    <p className="event-venue">{l.venue}</p>
+                    {l.address && <p className="muted">{l.address}</p>}
+                    <a className="btn btn-outline" href={l.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
+                  </div>
+                );
+              }
               const Icon = ICONS[e.icon] || RingsIcon;
               return (
-                <Reveal key={e.title} className="event-card">
+                <div key={e.title} className="event-col">
                   <Icon />
                   <h3>{e.title}</h3>
-                  <p className="event-time">{e.time}</p>
-                  <p className="event-venue">{e.venue}</p>
-                  {e.address && <p className="muted">{e.address}</p>}
-                  <a className="btn btn-outline" href={e.mapUrl} target="_blank" rel="noreferrer">Vezi pe hartă</a>
-                </Reveal>
+                  <p className="event-time">{e.date}<br /><span className="event-hour">{e.time}</span></p>
+                </div>
               );
             })}
-          </div>
+          </Reveal>
         </section>
 
         <section id="confirmare" className="section tinted">

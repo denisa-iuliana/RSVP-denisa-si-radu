@@ -43,25 +43,18 @@ export const content = {
     friends: { title: 'Și familiile noastre', image: 'images/dancing-guests.png' },
   },
 
-  // PLACEHOLDER: events. mapUrl can be any Google Maps link.
+  // Events, shown in one card: ceremony on the left, party on the right,
+  // and the shared location (with the map button) in the middle.
   events: [
-    {
-      title: 'Cununia religioasă',
-      icon: 'ring',
-      time: 'Sâmbătă, 18 septembrie 2027, ora 16:30',
-      venue: 'Cireșul Sălbatic',
-      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
-    },
-    {
-      title: 'Petrecerea',
-      icon: 'glass',
-      time: 'Sâmbătă, 18 septembrie 2027, ora 19:00',
-      venue: 'Cireșul Sălbatic',
-      address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
-    },
+    { title: 'Cununia religioasă', icon: 'ring', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 16:30' },
+    { title: 'Petrecerea', icon: 'glass', date: 'Sâmbătă, 18 septembrie 2027', time: 'ora 19:00' },
   ],
+  location: {
+    title: 'Locația',
+    venue: 'Cireșul Sălbatic',
+    address: 'Pădurea Lucianca, DN1A, comuna Butimanu, jud. Dâmbovița',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cire%C8%99ul%20S%C4%83lbatic%20P%C4%83durea%20Lucianca',
+  },
 
   rsvp: {
     title: 'Confirmare',

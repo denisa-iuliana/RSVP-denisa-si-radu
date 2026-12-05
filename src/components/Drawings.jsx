@@ -347,6 +347,16 @@ export function GlassesIcon() {
   );
 }
 
+export function PinIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="drawing event-icon" aria-hidden="true">
+      <P d="M32 54 C24 42 17 33 17 24 C17 15 24 9 32 9 C40 9 47 15 47 24 C47 33 40 42 32 54 Z" />
+      <P d="M32 18 C36 18 38 21 38 24 C38 27 36 30 32 30 C28 30 26 27 26 24 C26 21 28 18 32 18 Z" />
+      <P d="M22 57 C27 59 37 59 42 57" />
+    </svg>
+  );
+}
+
 // A little heart, drawn in one go.
 export function Heart({ className = '' }) {
   return (
