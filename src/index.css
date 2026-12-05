@@ -122,7 +122,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .hero-names { font-family: var(--script); font-weight: 400; color: var(--vine); font-size: clamp(3.6rem, 9vw, 6.4rem); margin: .1em 0 0; }
 .hero-names .amp { font-size: .7em; color: var(--terracotta); }
 .hero-date { font-family: var(--serif); font-size: 1.6rem; letter-spacing: .06em; color: var(--vine); margin: 0; }
-.hero-place { margin: 0; }
+.hero-place { margin: .1em 0 0; font-family: var(--script); font-size: clamp(2.3rem, 5vw, 3rem); line-height: 1.1; color: var(--terracotta); }
 .hero-art { order: -1; max-width: 230px; width: 100%; margin-bottom: .6rem; }
 .hero-art .couple { width: 100%; height: auto; }
 
@@ -298,6 +298,7 @@ strong { font-weight: 500; color: var(--terracotta); }
 .footer-lights { position: absolute; top: 0; left: 0; width: 100%; height: 110px; }
 .footer .drawing .ln { stroke: var(--apricot-soft); }
 .footer .hand { color: var(--apricot); }
+.footer-sign { font-family: var(--script); font-size: 2.2rem; line-height: 1.1; color: var(--apricot); margin: 0 0 .2rem; }
 .footer-names { font-family: var(--script); font-size: 3rem; color: var(--cream); margin: 0; }
 .footer-date { letter-spacing: .3em; font-size: .85rem; color: var(--apricot-soft); }
 

@@ -76,7 +76,7 @@ export default function Invitation() {
             </h1>
             <Sprig />
             <p className="hero-date">{content.dateLabel}</p>
-            <p className="hand hero-place">{content.city}</p>
+            <p className="hero-place">{content.city}</p>
             <Countdown />
             <a className="btn btn-primary-sm" href="#confirmare">Confirmă prezența</a>
           </div>
@@ -184,7 +184,7 @@ export default function Invitation() {
 
       <footer className="footer">
         <StringLights className="footer-lights" count={11} rows={1} sag={50} />
-        <p className="hand">{content.footer}</p>
+        <p className="footer-sign">{content.footer}</p>
         <p className="footer-names">{couple.bride} &amp; {couple.groom}</p>
         <p className="footer-date">18 · 09 · 2027</p>
       </footer>
