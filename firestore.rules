@@ -18,19 +18,49 @@ service cloud.firestore {
       return !(k in d) || d[k] is bool;
     }
 
+    function validMenu(m) {
+      return m in ['standard', 'vegetarian'];
+    }
+    // Companion i (0-based) is checked only if the list is long enough.
+    function validCompanion(list, i) {
+      return list.size() <= i || (
+        list[i] is map
+        && list[i].keys().hasOnly(['name', 'menu'])
+        && list[i].keys().hasAll(['name', 'menu'])
+        && list[i].name is string && list[i].name.size() > 0 && list[i].name.size() <= 120
+        && validMenu(list[i].menu)
+      );
+    }
+    function validCompanions(d) {
+      return !('companions' in d) || (
+        d.companions is list
+        && d.attending
+        && d.companions.size() >= 1 && d.companions.size() <= 4
+        && d.companions.size() == d.persons - 1
+        && validCompanion(d.companions, 0) && validCompanion(d.companions, 1)
+        && validCompanion(d.companions, 2) && validCompanion(d.companions, 3)
+      );
+    }
+
     function validRsvp(d) {
-      return d.keys().hasOnly(['name', 'email', 'phone', 'attending', 'guests', 'children',
-                               'plusOneName', 'menu', 'allergies', 'transport', 'message', 'createdAt'])
+      return d.keys().hasOnly(['name', 'email', 'phone', 'attending', 'guests', 'persons', 'children',
+                               'companions', 'menu', 'allergies', 'transport', 'message', 'createdAt'])
         && d.keys().hasAll(['name', 'attending', 'guests', 'createdAt'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 120
         && d.attending is bool
         && d.guests is int && d.guests >= 0 && d.guests <= 10
-        && (d.attending ? d.guests >= 1 : d.guests == 0)
+        && (d.attending
+              ? (d.keys().hasAll(['persons', 'menu', 'transport', 'allergies'])
+                 && d.persons is int && d.persons >= 1 && d.persons <= 5
+                 && (d.persons == 1 || 'companions' in d)
+                 && d.guests >= d.persons
+                 && d.allergies.size() > 0)
+              : (d.guests == 0 && !('persons' in d) && !('companions' in d)))
         && (!('children' in d) || (d.children is int && d.children >= 0 && d.children <= 5 && d.children <= d.guests))
-        && (!('menu' in d) || d.menu in ['standard', 'vegetarian', 'vegan', 'kids'])
+        && (!('menu' in d) || validMenu(d.menu))
+        && validCompanions(d)
         && optString(d, 'email', 200)
         && optString(d, 'phone', 40)
-        && optString(d, 'plusOneName', 120)
         && optString(d, 'allergies', 500)
         && optString(d, 'message', 2000)
         && optBool(d, 'transport')

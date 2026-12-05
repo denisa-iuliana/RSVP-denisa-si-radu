@@ -62,11 +62,12 @@ export const content = {
     menus: [
       { value: 'standard', label: 'Meniu standard' },
       { value: 'vegetarian', label: 'Meniu vegetarian' },
-      { value: 'vegan', label: 'Meniu vegan' },
     ],
     maxChildren: 5,
-    // GUESS: set to null to hide the transport question.
-    transportQuestion: 'Doriți transport de la biserică la restaurant?',
+    // Most people one answer can cover (the guest plus companions).
+    maxPersons: 5,
+    // Set to null to hide the transport question.
+    transportQuestion: 'Doriți transport de la local înapoi în București?',
     thanksYes: 'Mulțumim! Abia așteptăm să sărbătorim împreună.',
     thanksNo: 'Mulțumim că ne-ați anunțat. Ne veți lipsi!',
   },
