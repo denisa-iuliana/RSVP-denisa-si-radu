@@ -234,9 +234,9 @@ strong { font-weight: 500; color: var(--terracotta); }
 .event-col { padding: .4rem 1.2rem 1.6rem; }
 .event-col:nth-child(2) { border-left: 1.5px solid var(--line); }
 .event-location { grid-column: 1 / -1; padding-top: 1rem; padding-bottom: 0; }
-.event-location .event-venue { font-size: 1.2rem; }
-.event-location .muted { font-size: .9rem; margin-bottom: 0; }
-.event-location .btn { margin-top: .7rem; padding: .45rem 1.3rem; font-size: .68rem; }
+.event-location .event-venue { font-size: 1.35rem; }
+.event-location .muted { font-size: 1rem; margin-bottom: 0; }
+.event-location .btn { margin-top: .8rem; padding: .5rem 1.4rem; font-size: .74rem; }
 .event-icon { width: 64px; height: 64px; margin: 0 auto .6rem; }
 .event-time { font-weight: 400; color: var(--sage-dark); margin-bottom: 0; }
 .event-hour { display: inline-block; margin-top: .35rem; font-family: var(--serif); font-size: 1.5rem; color: var(--vine); }
