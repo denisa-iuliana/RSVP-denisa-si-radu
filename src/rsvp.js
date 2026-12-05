@@ -5,27 +5,33 @@ export const RSVP_COLLECTION = 'rsvps';
 
 /**
  * Turns the form state into the Firestore document shape shared with the admin page:
- * name, email?, phone?, attending, guests, children, plusOneName?, menu?,
- * transport?, allergies?, message?, createdAt.
+ * name, attending, guests, persons?, children, companions?, menu?, transport?,
+ * allergies?, email?, phone?, message?, createdAt.
+ * persons = the guest plus companions (1-5); guests = persons + children.
+ * companions = [{ name, menu }] for everyone after the guest.
  * Optional fields are left out when empty.
  */
 export function buildRsvpDoc(form) {
   const trim = (v) => (v || '').trim();
   const attending = form.attending === 'yes';
-  const doc = {
-    name: trim(form.name),
-    attending,
-    // guests = everyone coming: adults (1 or 2) plus children. children is a subset of guests.
-    guests: attending ? Number(form.guests) + Number(form.children) : 0,
-    children: attending ? Number(form.children) : 0,
-  };
-  const optional = { email: trim(form.email), phone: trim(form.phone), message: trim(form.message) };
+  const doc = { name: trim(form.name), attending };
   if (attending) {
+    const persons = Number(form.persons);
+    const children = Number(form.children);
+    doc.persons = persons;
+    doc.guests = persons + children;
+    doc.children = children;
     doc.menu = form.menu;
+    if (form.companions.length) {
+      doc.companions = form.companions.map((c) => ({ name: trim(c.name), menu: c.menu }));
+    }
     doc.transport = form.transport === 'yes';
-    optional.allergies = trim(form.allergies);
-    if (Number(form.guests) === 2) optional.plusOneName = trim(form.plusOneName);
+    doc.allergies = trim(form.allergies);
+  } else {
+    doc.guests = 0;
+    doc.children = 0;
   }
+  const optional = { email: trim(form.email), phone: trim(form.phone), message: trim(form.message) };
   for (const [key, value] of Object.entries(optional)) {
     if (value) doc[key] = value;
   }

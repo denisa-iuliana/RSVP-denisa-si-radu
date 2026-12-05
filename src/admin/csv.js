@@ -1,4 +1,4 @@
-import { formatValue } from './format';
+import { cellText } from './format';
 
 function escapeCell(text) {
   let s = String(text ?? '');
@@ -9,6 +9,7 @@ function escapeCell(text) {
 
 export function buildCsv(rows, columns) {
   const known = new Set(columns.map((c) => c.key));
+  known.add('plusOneName'); // older answers; shown in the Companions column
   const extra = [];
   for (const r of rows) {
     for (const k of Object.keys(r)) {
@@ -18,7 +19,7 @@ export function buildCsv(rows, columns) {
   const cols = [...columns, ...extra.map((k) => ({ key: k, label: k }))];
   const lines = [cols.map((c) => escapeCell(c.label)).join(',')];
   for (const r of rows) {
-    lines.push(cols.map((c) => escapeCell(formatValue(r[c.key], c.type))).join(','));
+    lines.push(cols.map((c) => escapeCell(cellText(r, c))).join(','));
   }
   return lines.join('\r\n');
 }

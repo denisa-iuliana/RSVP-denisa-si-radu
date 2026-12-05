@@ -3,7 +3,7 @@ import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, getAu
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { app, db } from '../firebase';
 import { COLUMNS, RSVP_COLLECTION } from './config';
-import { formatValue, headcount } from './format';
+import { cellText, headcount, menuCounts } from './format';
 import { downloadCsv } from './csv';
 import './admin.css';
 
@@ -84,8 +84,7 @@ function Dashboard({ user }) {
     const yes = rows.filter((r) => r.attending);
     const menus = {};
     for (const r of yes) {
-      const m = r.menu || 'not set';
-      menus[m] = (menus[m] || 0) + headcount(r);
+      for (const [m, n] of Object.entries(menuCounts(r))) menus[m] = (menus[m] || 0) + n;
     }
     return {
       responses: rows.length,
@@ -104,7 +103,7 @@ function Dashboard({ user }) {
       if (filter === 'yes' && !r.attending) return false;
       if (filter === 'no' && r.attending) return false;
       if (!s) return true;
-      return COLUMNS.some((c) => formatValue(r[c.key], c.type).toLowerCase().includes(s));
+      return COLUMNS.some((c) => cellText(r, c).toLowerCase().includes(s));
     });
   }, [rows, filter, search]);
 
@@ -136,7 +135,7 @@ function Dashboard({ user }) {
 
       {Object.keys(totals.menus).length > 0 && (
         <p className="adm-menus">
-          Menus (people):{' '}
+          Menus (adults):{' '}
           {Object.entries(totals.menus).map(([m, n]) => (
             <span key={m} className="adm-chip">{m}: {n}</span>
           ))}
@@ -175,7 +174,7 @@ function Dashboard({ user }) {
               {visible.map((r) => (
                 <tr key={r.id} className={r.attending ? 'yes' : 'no'}>
                   {COLUMNS.map((c) => (
-                    <td key={c.key} data-label={c.label}>{formatValue(r[c.key], c.type)}</td>
+                    <td key={c.key} data-label={c.label}>{cellText(r, c)}</td>
                   ))}
                 </tr>
               ))}
