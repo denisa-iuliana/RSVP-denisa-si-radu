@@ -2,7 +2,7 @@ import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
 import {
-  InkFilter, StringLights, Couple, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
+  InkFilter, StringLights, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
 
@@ -81,7 +81,7 @@ export default function Invitation() {
             <a className="btn btn-primary-sm" href="#confirmare">Confirmă prezența</a>
           </div>
           <Reveal className="hero-art">
-            <Couple />
+            <img className="couple" src={import.meta.env.BASE_URL + 'images/couple-sketch.png'} alt="Denisa și Radu, desenați de mână, cu fețele din copilărie" />
           </Reveal>
         </div>
       </header>
