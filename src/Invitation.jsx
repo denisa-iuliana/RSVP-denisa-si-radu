@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { content } from './content';
 import { useCountdown } from './useCountdown';
 import Reveal from './components/Reveal.jsx';
@@ -5,6 +6,7 @@ import {
   InkFilter, StringLights, Sprig, Branch, RingsIcon, GlassesIcon, Heart,
 } from './components/Drawings.jsx';
 import RsvpForm from './components/RsvpForm.jsx';
+import Lightbox from './components/Lightbox.jsx';
 
 const NAV = [
   { href: '#despre', label: 'Despre' },
@@ -33,25 +35,43 @@ function Countdown() {
 
 function Photo({ src, caption, year, i }) {
   const base = import.meta.env.BASE_URL;
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const url = src && (src.startsWith('http') ? src : base + src);
+  const label = year ? `${caption}, ${year}` : caption;
   return (
-    <figure className={`polaroid tilt-${i % 3}`}>
-      <span className="tape" aria-hidden="true" />
-      <div className="polaroid-img">
-        {src ? (
-          <img src={src.startsWith('http') ? src : base + src} alt={caption} loading="lazy" />
-        ) : (
-          <div className="polaroid-empty">
-            <Heart />
-            <span>fotografie în curând</span>
-          </div>
-        )}
-      </div>
-      <figcaption>
-        {caption}
-        {/* always reserve the year line so every frame is the same height */}
-        <span className="polaroid-year">{year || '\u00a0'}</span>
-      </figcaption>
-    </figure>
+    <>
+      <figure
+        className={`polaroid tilt-${i % 3}${url ? ' is-zoomable' : ''}`}
+        {...(url && {
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': `Mărește fotografia: ${label}`,
+          onClick: () => setOpen(true),
+          onKeyDown: (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); }
+          },
+        })}
+      >
+        <span className="tape" aria-hidden="true" />
+        <div className="polaroid-img">
+          {url ? (
+            <img src={url} alt={caption} loading="lazy" />
+          ) : (
+            <div className="polaroid-empty">
+              <Heart />
+              <span>fotografie în curând</span>
+            </div>
+          )}
+        </div>
+        <figcaption>
+          {caption}
+          {/* always reserve the year line so every frame is the same height */}
+          <span className="polaroid-year">{year || '\u00a0'}</span>
+        </figcaption>
+      </figure>
+      {open && <Lightbox src={url} alt={caption} caption={label} onClose={close} />}
+    </>
   );
 }
 
